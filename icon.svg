@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vademecum Italia">
+  <!-- 綠底填滿整個畫布，maskable 裁切時邊緣仍是綠色 -->
+  <rect width="512" height="512" fill="#0F3D2E"/>
+  <!-- Bodoni 風格的 V，筆畫置中於安全區內（純向量，不依賴字型） -->
+  <path d="M166 150 L256 362 L346 150" fill="none" stroke="#FAF8F1"
+        stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 金色收據底線，呼應 scontrino 設計 -->
+  <rect x="198" y="392" width="116" height="11" rx="5.5" fill="#9A7B2E"/>
+</svg>
