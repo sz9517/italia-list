@@ -427,6 +427,50 @@
       "tag": "Day 5 · 重點購物日",
       "title": "佛羅倫斯",
       "sub": "住老城區連泊兩晚，走路 5–10 分鐘內就有多間超市，開到 20:00–21:00，晚餐後還來得及。",
+      "food": [
+        {
+          "n": "All'Antico Vinaio",
+          "r": "松餅三明治",
+          "d": "📍Via dei Neri（老城區）· 招牌 schiacciata 夾料三明治，<b>排隊快、免訂位</b>，隨時可吃。",
+          "map": "https://www.google.com/maps/search/?api=1&query=All%27Antico%20Vinaio%20Firenze"
+        },
+        {
+          "n": "Mercato Centrale 中央市場",
+          "r": "市場美食",
+          "d": "📍San Lorenzo · 樓下 <b>Da Nerbone</b> 燉牛肚盤／牛肚包、<b>F.lli Perini</b> 烤肉三明治。樓下市場多半只做白天、週日可能休，<b>當午餐去最順</b>。",
+          "map": "https://www.google.com/maps/search/?api=1&query=Mercato%20Centrale%20Firenze"
+        },
+        {
+          "n": "L'Antico Trippaio",
+          "r": "牛肚包",
+          "d": "📍共和廣場附近 · 街頭 lampredotto／牛肚包，站著吃，便宜快速。",
+          "map": "https://www.google.com/maps/search/?api=1&query=L%27Antico%20Trippaio%20Firenze"
+        },
+        {
+          "n": "義式冰淇淋（多間）",
+          "r": "gelato",
+          "d": "老城區隨走隨吃：<b>Vivoli</b>（阿芙佳朵／老店，週一可能休）、<b>La Carraia</b>、<b>Della Passera</b>、<b>La Strega Nocciola</b>、<b>Edoardo</b>（大教堂旁、有機）、<b>Carabè</b>（學院美術館旁、西西里風）。",
+          "map": "https://www.google.com/maps/search/?api=1&query=Vivoli%20Firenze"
+        },
+        {
+          "n": "酒窗 Buchetta del Vino · BABAE",
+          "r": "酒窗 buchetta",
+          "d": "📍Oltrarno（河對岸）· 從牆上『酒窗』遞出一杯酒的老傳統，傍晚小酌拍照。",
+          "map": "https://www.google.com/maps/search/?api=1&query=Babae%20Firenze"
+        },
+        {
+          "n": "Trattoria Sostanza",
+          "r": "丁骨牛排",
+          "d": "📍老城西側 · 傳統小館，奶油雞胸、丁骨牛排有名。<b class='warn'>要電話訂位、只收現金、翻桌制</b>，想吃大餐再安排（需有一晚沒團餐）。",
+          "map": "https://www.google.com/maps/search/?api=1&query=Trattoria%20Sostanza%20Firenze"
+        },
+        {
+          "n": "I'Tuscani",
+          "r": "丁骨牛排",
+          "d": "📍老城區 · 佛羅倫斯丁骨牛排 bistecca，晚餐建議先訂位。",
+          "map": "https://www.google.com/maps/search/?api=1&query=I%27Tuscani%20Firenze"
+        }
+      ],
       "groups": [
         {
           "h": "要買",
@@ -927,6 +971,27 @@
       "tag": "Day 7",
       "title": "羅馬 · 梵蒂岡",
       "sub": "從梵蒂岡排到西班牙廣場，中間沒有逛超市的空檔，飯店又在市郊。專心吃就好。",
+      "foodH": "有空檔再吃",
+      "food": [
+        {
+          "n": "Regoli",
+          "r": "生乳包",
+          "d": "📍Esquilino 區 · maritozzo 生乳包，早餐甜點。<b class='warn'>這天行程很滿、午餐已含、飯店在市郊</b>，下面幾間都是『順路有空檔才抓得到』，別排太滿。",
+          "map": "https://www.google.com/maps/search/?api=1&query=Pasticceria%20Regoli%20Roma"
+        },
+        {
+          "n": "炸飯糰 supplì（I Supplì / Via dei Coronari 一帶）",
+          "r": "街頭小吃",
+          "d": "📍歷史中心 · 羅馬炸飯糰 supplì，邊走邊吃，有空檔最好抓。",
+          "map": "https://www.google.com/maps/search/?api=1&query=Suppl%C3%AC%20Coronari%20Roma"
+        },
+        {
+          "n": "Roscioli",
+          "r": "義大利麵",
+          "d": "📍Campo de' Fiori 附近 · 名店義大利麵。<b class='warn'>一定要訂位</b>，這天很難排得進去，列著當參考。",
+          "map": "https://www.google.com/maps/search/?api=1&query=Roscioli%20Roma"
+        }
+      ],
       "groups": [
         {
           "h": "要吃",

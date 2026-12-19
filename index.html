@@ -479,6 +479,14 @@ function render(){
         (s.map?'<a class="map" href="'+s.map+'" target="_blank" rel="noopener">↗ Google 地圖</a>':'')+'</div>';
       });
     }
+    if(d.food&&d.food.length){
+      h+='<h3><span>'+(d.foodH||"想吃可以去")+'</span><span class="cnt">'+d.food.length+' 間</span></h3>';
+      d.food.forEach(function(f){
+        h+='<div class="store"><div class="store-h"><span class="store-n">'+f.n+'</span><span class="store-r">'+f.r+'</span></div>'+
+        '<p class="store-note">'+f.d+'</p>'+
+        (f.map?'<a class="map" href="'+f.map+'" target="_blank" rel="noopener">↗ Google 地圖</a>':'')+'</div>';
+      });
+    }
     (d.calls||[]).forEach(function(c){h+='<div class="call'+(c.red?" red":"")+'">'+c.html+'</div>'});
 
     /* 自己加的 */
