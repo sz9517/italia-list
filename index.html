@@ -106,6 +106,11 @@ h3 .cnt{font-weight:400;color:var(--ink-soft);letter-spacing:.04em}
 .ph-del{position:absolute;top:2px;right:2px;display:none;width:18px;height:18px;line-height:15px;text-align:center;border:none;border-radius:2px;background:rgba(20,18,13,.55);color:#fff;font-size:14px;cursor:pointer;padding:0}
 .ph.has .ph-del{display:block}
 .item.on .ph{opacity:.55}
+/* 連結資料夾狀態提示 + toast */
+.folderhint{margin:4px 2px 10px;font-size:12px;line-height:1.5;color:var(--muted,#8a8275)}
+.folderhint.on{color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:rgba(20,18,13,.93);color:#fff;font-size:13px;line-height:1.4;padding:9px 14px;border-radius:4px;max-width:86%;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:9999;font-family:inherit}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:60;background:rgba(27,26,22,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
@@ -331,6 +336,8 @@ footer{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-soft
       <input id="rateIn" type="number" inputmode="decimal" step="0.1" value="36">
       <span>TWD</span>
     </div>
+    <button class="reset" id="linkFolder">🔗 連結本機 img/ 資料夾（選圖直接存 .webp）</button>
+    <p class="folderhint" id="folderHint">尚未連結：選圖只會存在 App 內，需另外用下方匯出。</p>
     <button class="reset" id="exportImg">⬇ 匯出所有圖片（.zip → 放進 img/ 推上 GitHub 可跨裝置）</button>
     <button class="reset" id="reset">清除所有紀錄</button>
   </div>
@@ -593,11 +600,23 @@ function addCustom(day){
 var IDB=null;
 function idbOpen(){return new Promise(function(res,rej){
   if(IDB)return res(IDB);
-  var r;try{r=indexedDB.open("italia-img",1)}catch(e){return rej(e)}
-  r.onupgradeneeded=function(){r.result.createObjectStore("img")};
+  var r;try{r=indexedDB.open("italia-img",2)}catch(e){return rej(e)}
+  r.onupgradeneeded=function(){
+    var db=r.result;
+    if(!db.objectStoreNames.contains("img"))db.createObjectStore("img");
+    if(!db.objectStoreNames.contains("meta"))db.createObjectStore("meta");
+  };
   r.onsuccess=function(){IDB=r.result;res(IDB)};
   r.onerror=function(){rej(r.error)};
 })}
+function metaGet(key){return idbOpen().then(function(db){return new Promise(function(res,rej){
+  var t=db.transaction("meta","readonly").objectStore("meta").get(key);
+  t.onsuccess=function(){res(t.result||null)};t.onerror=function(){rej(t.error)};
+})})}
+function metaSet(key,val){return idbOpen().then(function(db){return new Promise(function(res,rej){
+  var t=db.transaction("meta","readwrite");t.objectStore("meta").put(val,key);
+  t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)};
+})})}
 function idbGet(key){return idbOpen().then(function(db){return new Promise(function(res,rej){
   var t=db.transaction("img","readonly").objectStore("img").get(key);
   t.onsuccess=function(){res(t.result||null)};t.onerror=function(){rej(t.error)};
@@ -704,14 +723,82 @@ function exportPhotos(){
   }).catch(function(e){alert("匯出失敗："+(e&&e.message||e))});
 }
 
+/* ---------- 直接存檔到本機 img/（File System Access API，桌機 Chrome／Edge） ---------- */
+var DIRH=null;
+var _toastT=null;
+function toast(msg){
+  var t=document.getElementById("toast");
+  if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t)}
+  t.textContent=msg;t.classList.add("show");
+  if(_toastT)clearTimeout(_toastT);
+  _toastT=setTimeout(function(){t.classList.remove("show")},2800);
+}
+function getDir(){
+  if(DIRH)return Promise.resolve(DIRH);
+  return metaGet("dirHandle").then(function(h){DIRH=h||null;return DIRH}).catch(function(){return null});
+}
+function ensurePerm(h){
+  if(!h.queryPermission)return Promise.resolve(true);
+  return h.queryPermission({mode:"readwrite"}).then(function(p){
+    if(p==="granted")return true;
+    return h.requestPermission({mode:"readwrite"}).then(function(p2){return p2==="granted"});
+  }).catch(function(){return false});
+}
+/* 回傳 "ok" | "denied" | "none"（未連結）| "err" */
+function saveToFolder(key,blob){
+  return getDir().then(function(h){
+    if(!h)return "none";
+    return ensurePerm(h).then(function(ok){
+      if(!ok)return "denied";
+      return h.getFileHandle(key+".webp",{create:true})
+        .then(function(fh){return fh.createWritable()})
+        .then(function(w){return w.write(blob).then(function(){return w.close()})})
+        .then(function(){return "ok"});
+    });
+  }).catch(function(){return "err"});
+}
+function updateFolderUI(name){
+  var b=document.getElementById("linkFolder"),h=document.getElementById("folderHint");
+  if(!b||!h)return;
+  if(name){
+    b.textContent="✅ 已連結："+name+"（點可重新選）";
+    h.textContent="選圖後會自動存成 <id>.webp 進此資料夾，commit 推上 GitHub 即可跨裝置。";
+    h.classList.add("on");
+  }else{
+    b.textContent="🔗 連結本機 img/ 資料夾（選圖直接存 .webp）";
+    h.textContent="尚未連結：選圖只會存在 App 內，需另外用下方匯出。";
+    h.classList.remove("on");
+  }
+}
+function linkFolder(){
+  if(!window.showDirectoryPicker){
+    alert("此瀏覽器不支援直接存檔，請改用電腦版 Chrome 或 Edge；目前仍可用下方「匯出所有圖片」。");
+    return;
+  }
+  window.showDirectoryPicker({mode:"readwrite",id:"italia-img"}).then(function(h){
+    DIRH=h;
+    return metaSet("dirHandle",h).then(function(){
+      updateFolderUI(h.name);
+      toast("已連結資料夾："+h.name);
+    });
+  }).catch(function(e){if(e&&e.name!=="AbortError")alert("連結失敗："+(e.message||e))});
+}
+
 var pickTarget=null;
 function pickPhoto(ph){pickTarget=ph;var inp=document.getElementById("picker");inp.value="";inp.click()}
 function delPhoto(ph){idbDel(ph.dataset.ik).then(function(){loadPhoto(ph)}).catch(function(){clearPhoto(ph)})}
 document.getElementById("picker").addEventListener("change",function(){
   var f=this.files&&this.files[0];if(!f||!pickTarget)return;
-  var ph=pickTarget;pickTarget=null;
+  var ph=pickTarget,key=ph.dataset.ik;pickTarget=null;
   toWebp(f,512).then(function(blob){
-    return idbSet(ph.dataset.ik,blob).then(function(){showPhoto(ph,URL.createObjectURL(blob),true)});
+    return idbSet(key,blob).then(function(){
+      showPhoto(ph,URL.createObjectURL(blob),true);
+      return saveToFolder(key,blob).then(function(r){
+        if(r==="ok")toast("已存入資料夾："+key+".webp");
+        else if(r==="denied")toast("資料夾授權被拒，已先存在 App 內（可用匯出）");
+        else if(r==="err")toast("寫入資料夾失敗，已先存在 App 內");
+      });
+    });
   }).catch(function(e){alert("圖片處理失敗："+(e&&e.message||e))});
 });
 
@@ -862,6 +949,16 @@ document.getElementById("rateIn").addEventListener("input",function(){
   var v=parseFloat(this.value);if(v>0){rate=v;sset("it-rate",v);paint()}
 });
 document.getElementById("exportImg").addEventListener("click",exportPhotos);
+document.getElementById("linkFolder").addEventListener("click",linkFolder);
+/* 載入時還原連結狀態（不在此要求授權，改在實際寫檔時才問） */
+if(!window.showDirectoryPicker){
+  var _lf=document.getElementById("linkFolder");
+  _lf.disabled=true;_lf.style.opacity=".55";
+  _lf.textContent="此瀏覽器不支援直接存檔（請用電腦版 Chrome／Edge）";
+  document.getElementById("folderHint").textContent="仍可用下方「匯出所有圖片」打包後放進 img/。";
+}else{
+  getDir().then(function(h){updateFolderUI(h?h.name:null)}).catch(function(){});
+}
 document.getElementById("reset").addEventListener("click",function(){
   if(confirm("清除所有打勾和自己加的項目？")){
     state={};custom=[];sset("it-state","{}");saveCustom();

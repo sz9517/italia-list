@@ -18,7 +18,11 @@ img/flo-smn-soap.jpg
 
 ### Fastest way to populate this folder
 
-Upload photos in the running app (tap the box next to an item / sight), then open **明細 → ⬇ 匯出所有圖片**. You get `italia-img.zip` with every photo already named by `id` (e.g. `flo-smn-soap.webp`, `sg-d5-0-1.webp`). Unzip the files straight into this folder, commit, and push — then the photos show on **every** device, not just the one you uploaded from. Sight photos use the key `sg-<dayId>-<sightIndex>-<itemIndex>`.
+**Desktop Chrome / Edge — save straight into this folder (recommended).** Open **明細 → 🔗 連結本機 img/ 資料夾**, pick this `img/` folder once (grant write permission). From then on, tapping a box next to an item / sight and choosing a photo writes it here directly as `<id>.webp` (e.g. `flo-smn-soap.webp`, `sg-d5-0-1.webp`) — no zip, no unzip. Just `git add img/`, commit, and push. The in-app copy (IndexedDB) is kept too, so the photo also shows on the device you uploaded from.
+
+**Any other browser (incl. mobile) — zip export.** Upload photos in the app, then open **明細 → ⬇ 匯出所有圖片**. You get `italia-img.zip` with every photo already named by `id`. Unzip the files straight into this folder, commit, and push — then the photos show on **every** device, not just the one you uploaded from.
+
+Sight photos use the key `sg-<dayId>-<sightIndex>-<itemIndex>`.
 
 > **Copyright:** product shots of branded goods are usually someone else's copyright. Photos you take yourself are the safe option — and more useful anyway, since a shelf photo shows the packaging as you'll actually meet it.
 
