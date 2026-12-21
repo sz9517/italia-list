@@ -18,6 +18,7 @@ The interface and content are in Traditional Chinese; this README is in English.
 ├── sw.js           Service worker for offline use
 ├── manifest.json   Add-to-home-screen settings
 ├── icon.svg        App icon
+├── apple-touch-icon.png  180×180 home-screen icon for iPhone (iOS ignores SVG icons)
 ├── img/            Optional product photos — see img/README.md
 └── README.md
 ```
@@ -135,7 +136,7 @@ Deleting an item leaves its stored state as a harmless orphan in localStorage; i
 
 ### Product photos
 
-Each item can show a 56 px thumbnail next to its price, so you can match the thing on the shelf against what you meant to buy.
+Each item can show a 62 px thumbnail next to its price, so you can match the thing on the shelf against what you meant to buy.
 
 Drop a photo into `img/` named after the item's `id`:
 
@@ -150,8 +151,8 @@ No JSON editing needed — the path is derived from the `id`. Items with no matc
 
 Notes:
 
-- Only `.jpg` is auto-detected. For another format, add an explicit `"img": "img/xxx.png"` to the item in `data.json` to override the path
-- Roughly 400×400 and under 200 KB is plenty; they render at 56 px and are cached for offline use
+- `.webp` and `.jpg` are auto-detected (`.webp` is tried first). For `.png`, add an explicit `"img": "img/xxx.png"` to the item in `data.json` to override the path
+- Roughly 400×400 and under 200 KB is plenty; they render at 62 px and are cached for offline use
 - Product shots of branded goods are generally someone else's copyright. Photos you take yourself are the safe option, and are more useful anyway — a shelf photo shows the packaging as you'll actually encounter it
 
 ---
@@ -226,9 +227,11 @@ Custom entries are filed under `day`, so renaming a day's `id` orphans any entri
 
 ### After editing
 
-Bump `VERSION` at the top of `sw.js` (`"v3"` → `"v4"`) and push. Clients pick up the new version the next time they open the site online.
+Bump `VERSION` at the top of `sw.js` (for example `"v34"` → `"v35"`) and push. Clients pick up the new version the next time they open the site online.
 
 This is belt-and-braces — the network-first strategy already serves fresh content — but bumping the version guarantees the old cache is cleared out.
+
+Adding or replacing photos in `img/` needs no bump: images are served from the cache and refreshed in the background, so a new photo shows up the next time the site is opened online. Only successful responses are cached, so a photo that didn't exist yet is never remembered as missing.
 
 ---
 
@@ -238,10 +241,10 @@ The layout is modelled on an Italian receipt (*scontrino*), on the grounds that 
 
 | Token | Value | Role |
 |---|---|---|
-| Green | `#0F3D2E` | Darkened Italian flag green; also the signage colour of old pharmacies and cafés |
-| Gold | `#9A7B2E` | Progress, store markers, secondary accents |
-| Red | `#B5322A` | Warnings and cautions |
-| Paper | `#FAF8F1` | Background |
+| Green | `#14463A` | Darkened Italian flag green; also the signage colour of old pharmacies and cafés |
+| Gold | `#AD8A3E` | Progress, store markers, secondary accents |
+| Red | `#A6392C` | Warnings and cautions |
+| Paper | `#FBFAF6` | Background |
 
 Typefaces:
 
@@ -266,7 +269,7 @@ If you fork this, keep it that way — a public repo pinning exact travel dates 
 - Custom entries stay on the device and are never written back to `data.json`
 - Prices are drawn from Taiwanese travel blogs published 2024–2026 and are **estimates only**
 - The exchange rate is entered manually and is not fetched automatically
-- Missing product photos generate one failed request each on first load; harmless, but it's why `img/` stays optional
+- Missing product photos generate failed requests (one per format tried) on each load; harmless, but it's why `img/` stays optional
 - Upgrading from the older three-state version drops any "want" marks and keeps "bought" ones
 - Dates are intentionally absent; keep them somewhere private instead
 
@@ -297,4 +300,4 @@ Content-only updates to `data.json` are `chore(data):`, since they change what t
 
 ---
 
-*Last updated: 2026-08-03*
+*Last updated: 2026-12-21*

@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vademecum - Italia</title>
+<meta name="theme-color" content="#0F3D2E">
+<meta name="description" content="義大利十日行程的隨身手冊：購物、美食、店家地圖、退稅與入境提醒。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFAF6;
+  --paper-2:#F2EFE6;
+  --ink:#14120D;
+  --ink-soft:#6B6554;
+  --green:#14463A;
+  --red:#A6392C;
+  --gold:#AD8A3E;
+  --rule:#E4DFD2;
+  --pad:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.72;font-size:16.5px;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 var(--pad)}
+
+/* header */
+header{background:var(--green);color:var(--paper);padding:calc(46px + env(safe-area-inset-top)) 0 42px}
+.tape{
+  height:48px;background:var(--green);
+  -webkit-mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'><path d='M0,0 H1440 V34 C1060,84 380,-4 0,46 Z' fill='%23fff'/></svg>") no-repeat center/100% 100%;
+  mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'><path d='M0,0 H1440 V34 C1060,84 380,-4 0,46 Z' fill='%23fff'/></svg>") no-repeat center/100% 100%;
+}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#9BC0B1;margin:0 0 12px}
+h1{font-family:"Bodoni Moda",serif;font-weight:700;font-size:clamp(42px,13vw,60px);line-height:1;letter-spacing:-.025em;margin:0 0 14px}
+h1 em{font-style:italic;font-weight:400;display:block;font-size:.44em;letter-spacing:.16em;text-transform:uppercase;color:#C3D9CE;margin-top:10px}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#9BC0B1;border-top:1px dashed rgba(143,184,165,.4);padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--rule)}
+.chips-wrap{position:relative;max-width:640px;margin:0 auto}
+.chips-wrap::after{
+  content:"";position:absolute;right:0;top:0;bottom:0;width:40px;pointer-events:none;
+  background:linear-gradient(to right,rgba(250,248,241,0),var(--paper) 70%);
+  opacity:0;transition:opacity .2s;
+}
+.chips-wrap.more::after{opacity:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:var(--pad)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--rule);background:transparent;color:var(--ink-soft);border-radius:0;padding:7px 14px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip.sos-chip{border-color:rgba(181,50,42,.45);color:var(--red)}
+.chip.sos-chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--paper)}
+.chip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (min-width:680px){
+  .chips{flex-wrap:wrap;overflow-x:visible}
+  .chips-wrap::after{display:none}
+}
+/* 篩選列水平捲動進度 */
+.chip-prog{height:3px;background:var(--rule);margin:2px var(--pad) 9px;border-radius:999px;overflow:hidden}
+.chip-prog i{display:block;height:100%;width:8%;background:var(--green);border-radius:999px;transition:width .12s ease-out}
+
+/* sections */
+section{padding:46px 0 8px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:none}
+.daytag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+h2{font-family:"Bodoni Moda",serif;font-size:33px;font-weight:700;margin:0 0 4px;line-height:1.15;letter-spacing:-.02em}
+.sub{margin:0 0 18px;font-size:14px;color:var(--ink-soft)}
+h3{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace;color:var(--green);margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h3 .cnt{font-weight:400;color:var(--ink-soft);letter-spacing:.04em}
+
+/* items */
+.item{border-bottom:1px dotted var(--rule)}
+.item:last-child{border-bottom:none}
+.row{display:flex;align-items:flex-start;gap:12px;padding:14px 0;cursor:pointer;user-select:none}
+.row:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.box{flex:0 0 auto;width:23px;height:23px;margin-top:2px;border:1.5px solid var(--rule);border-radius:3px;position:relative;background:transparent;transition:background .15s,border-color .15s}
+.box::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .15s;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FAF8F1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6L9 17l-5-5'/></svg>") center/15px no-repeat}
+.item.on .box{border-color:var(--green);background:var(--green)}
+.item.on .box::after{opacity:1}
+.item.on .name{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--rule)}
+.body{flex:1;min-width:0}
+.name{font-weight:500;font-size:16px;line-height:1.4}
+.must-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;background:var(--red);color:var(--paper);padding:1px 6px;border-radius:2px;margin-left:7px;vertical-align:2px;white-space:nowrap}
+.item.on .must-tag{background:var(--rule)}
+.right{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:2px}
+.price{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--green);font-weight:500;white-space:nowrap}
+/* photo box：點擊上傳，存 IndexedDB，顯示為正方 webp */
+.ph{position:relative;flex:0 0 auto;width:62px;height:62px;border:1px dashed var(--rule);border-radius:2px;background:var(--paper-2);cursor:pointer;overflow:hidden;display:block;padding:0}
+.ph img{width:100%;height:100%;object-fit:cover;display:none}
+.ph.has{border-style:solid;cursor:zoom-in}
+.ph.has img{display:block}
+.ph-add{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:300;color:var(--gold);pointer-events:none}
+.ph.has .ph-add{display:none}
+.ph-del{position:absolute;top:2px;right:2px;display:none;width:18px;height:18px;line-height:15px;text-align:center;border:none;border-radius:2px;background:rgba(20,18,13,.55);color:#fff;font-size:14px;cursor:pointer;padding:0}
+.ph.has .ph-del{display:block}
+.item.on .ph{opacity:.55}
+/* 連結資料夾狀態提示 + toast */
+.folderhint{margin:4px 2px 10px;font-size:12px;line-height:1.5;color:var(--muted,#8a8275)}
+.folderhint.on{color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:rgba(20,18,13,.93);color:#fff;font-size:13px;line-height:1.4;padding:9px 14px;border-radius:4px;max-width:86%;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:9999;font-family:inherit}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(27,26,22,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:78vh;border-radius:4px;background:var(--paper)}
+.lb-cap{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;color:var(--paper);font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.04em;padding:0 24px}
+.note{margin:6px 0 0;font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+.note b{color:var(--ink);font-weight:500}
+.warn{color:var(--red)}
+
+/* custom items */
+.cust{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dotted var(--rule)}
+.cust-n{flex:1;min-width:0;font-weight:500;font-size:15px;overflow-wrap:anywhere}
+.cust-p{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--green);font-weight:600;white-space:nowrap}
+.del{flex:0 0 auto;background:none;border:none;color:var(--rule);font-size:20px;line-height:1;cursor:pointer;padding:2px 4px}
+.del:hover,.del:focus{color:var(--red)}
+.del:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.none-yet{font-size:13.5px;color:var(--ink-soft);padding:4px 0 10px}
+
+.addbtn{width:100%;margin:12px 0 4px;background:transparent;border:1px dashed var(--rule);color:var(--green);border-radius:2px;padding:12px;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;transition:border-color .15s,color .15s}
+.addbtn:hover{border-color:var(--green)}
+.addbtn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.addform{display:none;gap:8px;margin:12px 0 4px;background:var(--paper-2);border-radius:4px;padding:12px}
+.addform.open{display:block}
+.f-row{display:flex;gap:8px;margin-bottom:8px}
+.addform input{font-family:"Noto Sans TC",sans-serif;font-size:15px;border:1px solid var(--rule);border-radius:3px;padding:9px 10px;background:var(--paper);color:var(--ink);width:100%}
+.addform input.amt{font-family:"IBM Plex Mono",monospace;flex:0 0 108px;width:108px}
+.addform input:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.f-btns{display:flex;gap:8px}
+.f-btns button{flex:1;border-radius:2px;padding:10px;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.06em;border:1px solid var(--green)}
+.f-ok{background:var(--green);color:var(--paper)}
+.f-no{background:transparent;color:var(--ink-soft);border-color:var(--rule) !important}
+.f-btns button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* trip overview */
+.flight{background:transparent;border-radius:0;padding:15px 15px 15px 16px;margin:0 0 10px;border-left:2px solid var(--green)}
+.fl-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:9px}
+.fl-no{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;color:var(--green);letter-spacing:.03em}
+.fl-rt{font-size:13.5px;color:var(--ink-soft);text-align:right}
+.fl-t{display:flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:12px;margin-bottom:8px}
+.fl-a{font-size:14px;font-weight:600;color:var(--green);white-space:nowrap}
+.fl-t .arrow{flex:1;border-bottom:1px dashed var(--rule);position:relative;top:-2px}
+.fl-d{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-soft);line-height:1.7}
+.fl-n{font-size:13.5px;color:var(--ink-soft);margin:8px 0 0;line-height:1.6}
+.fl-n b{color:var(--ink);font-weight:500}
+
+.itin{width:100%;border-collapse:collapse;margin-top:2px}
+.itin td{padding:11px 0;border-bottom:1px dotted var(--rule);vertical-align:top;font-size:14px}
+.itin tr:last-child td{border-bottom:none}
+.itin .i-d{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--red);width:34px;white-space:nowrap;padding-top:13px}
+.itin .i-t{font-weight:500;line-height:1.45}
+.itin .i-n{display:block;font-size:12.5px;color:var(--ink-soft);font-weight:400;margin-top:2px}
+
+/* weather */
+.wx{width:100%;border-collapse:collapse;margin:2px 0 8px;font-size:13.5px}
+.wx th{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.wx td{padding:9px 8px 9px 0;border-bottom:1px dotted var(--rule);vertical-align:top}
+.wx tr:last-child td{border-bottom:none}
+.wx-c{font-weight:500;white-space:nowrap}
+.wx-day{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--red);white-space:nowrap}
+.wx-hi,.wx-lo{font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.wx-hi{color:var(--ink)}
+.wx-lo{color:var(--ink-soft)}
+.wx-n{font-size:12px;color:var(--ink-soft);line-height:1.5}
+
+/* sights */
+.sight{border:1px solid var(--rule);border-radius:4px;margin:0 0 9px;overflow:hidden}
+.sight summary{list-style:none;cursor:pointer;padding:13px 15px;display:flex;align-items:flex-start;gap:10px;background:var(--paper-2)}
+.sight summary::-webkit-details-marker{display:none}
+.sight summary:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.sg-tw{flex:1;min-width:0}
+.sg-p{font-weight:700;font-size:15px;line-height:1.35}
+.sg-n{font-size:12.5px;color:var(--ink-soft);margin-top:3px;line-height:1.5}
+.sg-c{flex:0 0 auto;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--gold);padding-top:3px;white-space:nowrap}
+.sg-c::after{content:" ▸";display:inline-block;transition:transform .15s}
+.sight[open] .sg-c::after{transform:rotate(90deg)}
+.sg-body{padding:4px 15px 13px}
+.sg-i{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dotted var(--rule)}
+.sg-main{flex:1;min-width:0}
+.sg-fig{margin:0 0 9px}
+.sg-fig img{width:100%;height:auto;display:block;border-radius:3px;background:var(--paper-2)}
+.sg-cr{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--ink-soft);margin-top:4px;line-height:1.5;opacity:.8}
+.sg-cr a{color:var(--ink-soft)}
+.sg-i:last-child{border-bottom:none}
+.sg-in{font-weight:500;font-size:14.5px;line-height:1.4}
+.sg-iw{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--green);margin-top:3px;line-height:1.5}
+.sg-id{font-size:13px;color:var(--ink-soft);margin-top:5px;line-height:1.6}
+.sg-id b,.sg-iw b{color:var(--ink);font-weight:600}
+.sg-img{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.03em;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:1px}
+.sg-img:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* sos */
+.sos-t{display:flex;align-items:flex-start;gap:12px;background:var(--paper-2);border-left:3px solid var(--red);border-radius:4px;padding:13px 15px;margin:0 0 9px;text-decoration:none;color:inherit}
+.sos-t:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sos-tw{flex:1;min-width:0}
+.sos-n{font-weight:700;font-size:15px;line-height:1.35;color:var(--ink)}
+.sos-d{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.65}
+.sos-d b{color:var(--ink);font-weight:600}
+.sos-call{flex:0 0 auto;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--paper);background:var(--red);border-radius:999px;padding:5px 11px;white-space:nowrap;margin-top:2px}
+.sos-h{border:1px dashed var(--rule);border-radius:4px;padding:14px 15px;margin:0 0 9px}
+.sos-h .sos-n{font-size:14.5px}
+.sos-h .sos-d{margin-top:7px}
+
+/* lingo */
+.lg{border-bottom:1px dotted var(--rule);padding:14px 0}
+.lg:last-child{border-bottom:none}
+.lg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.lg-it{font-family:"Bodoni Moda",serif;font-size:19px;font-weight:700;color:var(--green);line-height:1.25}
+.lg-zh{flex:0 0 auto;font-size:14px;color:var(--ink);font-weight:500;text-align:right}
+.lg-pr{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--gold);margin-top:5px;letter-spacing:.02em}
+.lg-pr b{color:var(--red);font-weight:600}
+.lg-n{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.65}
+.lg-n b{color:var(--ink);font-weight:600}
+.lg-n i{font-style:italic;color:var(--green)}
+
+/* stores */
+.store{background:transparent;border:1px solid var(--rule);border-radius:0;padding:14px 15px;margin:0 0 10px;border-left:2px solid var(--gold)}
+.store.pick{border-left-color:var(--green)}
+.store.avoid{border-left-color:var(--red)}
+.store-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.store-n{font-weight:700;font-size:15px}
+.store-r{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--gold);white-space:nowrap}
+.store-d{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-soft);margin:7px 0 0;line-height:1.7}
+.store-note{font-size:13.5px;color:var(--ink-soft);margin:8px 0 0}
+.map{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.03em;color:var(--green);text-decoration:none;border-bottom:1px solid var(--green);padding-bottom:1px}
+.map:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* callouts */
+.call{border:1px dashed var(--rule);border-radius:4px;padding:14px 15px;margin:16px 0;font-size:14px;color:var(--ink-soft);line-height:1.7}
+.call b{color:var(--ink)}
+.call.red{border-color:rgba(181,50,42,.4);background:rgba(181,50,42,.04)}
+.call.red b{color:var(--red)}
+ul.plain{margin:8px 0 0;padding-left:18px}
+ul.plain li{margin:5px 0}
+
+/* editorial：平整邊角 */
+.sos-h,.sos-t,.call,.sight,.sight summary{border-radius:0}
+
+/* receipt bar */
+.receipt{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--green);color:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
+.receipt .tape{transform:rotate(180deg);margin-top:-48px}
+.bar-track{height:2px;background:rgba(185,212,199,.25);max-width:calc(640px - var(--pad) * 2);margin:0 auto}
+.bar-fill{height:2px;background:var(--gold);width:0;transition:width .25s}
+.r-bar{display:flex;align-items:center;gap:14px;padding:12px var(--pad) 14px;max-width:640px;margin:0 auto}
+.r-left{flex:1;min-width:0}
+.r-lab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:#8FB8A5}
+.r-tot{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;line-height:1.2;margin-top:2px}
+.r-twd{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#B9D4C7;margin-left:8px;font-weight:400}
+.r-btn{flex:0 0 auto;background:var(--gold);border:1px solid var(--gold);color:#14463A;border-radius:2px;padding:9px 17px;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.08em;transition:filter .15s}
+.r-btn:hover{filter:brightness(1.08)}
+.r-btn:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(15,61,46,.45);display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.sheet-in{background:var(--paper);width:100%;max-width:640px;margin:0 auto;border-radius:10px 10px 0 0;padding:22px var(--pad) calc(24px + env(safe-area-inset-bottom));max-height:84vh;overflow-y:auto}
+.sheet-h{display:flex;justify-content:space-between;align-items:center}
+.sheet-h h4{font-family:"Bodoni Moda",serif;font-size:24px;margin:0;font-weight:700}
+.x{background:none;border:none;font-size:26px;line-height:1;color:var(--ink-soft);cursor:pointer;padding:0 4px}
+.x:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.grp-h{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin:20px 0 4px;padding-bottom:5px;border-bottom:1px solid var(--rule)}
+.leader{display:flex;align-items:baseline;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:13px;padding:6px 0}
+.leader .l-n{font-family:"Noto Sans TC",sans-serif;font-size:14px}
+.leader .l-d{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink-soft);margin-left:6px}
+.leader .dots{flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-4px)}
+.leader .l-p{color:var(--green);font-weight:500;white-space:nowrap}
+.subt{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink-soft);padding-top:8px;margin-top:4px;border-top:1px dotted var(--rule)}
+.total{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:16px;border-top:1.5px solid var(--ink);margin-top:14px;padding-top:12px}
+.rate{display:flex;align-items:center;gap:8px;margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-soft)}
+.rate input{width:70px;font-family:"IBM Plex Mono",monospace;font-size:13px;border:1px solid var(--rule);border-radius:3px;padding:5px 8px;background:var(--paper);color:var(--ink)}
+.rate input:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.reset{margin-top:16px;width:100%;background:none;border:1px solid var(--rule);color:var(--ink-soft);border-radius:2px;padding:11px;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em}
+.reset:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.empty{font-size:14px;color:var(--ink-soft);padding:20px 0;text-align:center;line-height:1.9}
+
+footer{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-soft);text-align:center;padding:26px 0 10px;letter-spacing:.04em;line-height:1.9}
+.offline{display:inline-block;margin-top:6px;padding:2px 8px;border:1px solid var(--rule);border-radius:999px;font-size:10px}
+.hidden{display:none !important}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow" id="eyebrow">載入中</p>
+    <h1 id="title">&nbsp;<em id="subtitle"></em></h1>
+    <div class="meta"><span id="route"></span><span id="stamp"></span></div>
+  </div>
+</header>
+<div class="tape"></div>
+
+<nav><div class="chips-wrap" id="chipsWrap"><div class="chips" id="chips" role="group" aria-label="篩選"></div></div><div class="chip-prog" id="chipProgWrap"><i id="chipProg"></i></div></nav>
+
+<main class="wrap" id="main"></main>
+<footer class="wrap" id="foot"></footer>
+
+<div class="receipt">
+  <div class="tape"></div>
+  <div class="bar-track"><div class="bar-fill" id="fill"></div></div>
+  <div class="r-bar">
+    <div class="r-left">
+      <div class="r-lab">已買 <span id="count">0 項</span></div>
+      <div class="r-tot">€<span id="eur">0</span><span class="r-twd" id="twd">NT$0</span></div>
+    </div>
+    <button class="r-btn" id="open">明細</button>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="放大圖片">
+  <img id="lbImg" src="" alt="">
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<input type="file" id="picker" accept="image/jpeg,image/png,image/webp" style="display:none">
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="消費明細">
+  <div class="sheet-in">
+    <div class="sheet-h"><h4>Scontrino</h4><button class="x" id="close" aria-label="關閉明細">&times;</button></div>
+    <div id="lines"></div>
+    <div class="rate">
+      <label for="rateIn">匯率 1 EUR =</label>
+      <input id="rateIn" type="number" inputmode="decimal" step="0.1" value="36">
+      <span>TWD</span>
+    </div>
+    <button class="reset" id="linkFolder">🔗 連結本機 img/ 資料夾（選圖直接存 .webp）</button>
+    <p class="folderhint" id="folderHint">尚未連結：選圖只會存在 App 內，需另外用下方匯出。</p>
+    <button class="reset" id="exportImg">⬇ 匯出所有圖片（.zip → 放進 img/ 推上 GitHub 可跨裝置）</button>
+    <button class="reset" id="reset">清除所有紀錄</button>
+  </div>
+</div>
+
+<script>
+/* ---------- storage (safe) ---------- */
+var mem={};
+function sget(k){try{var v=localStorage.getItem(k);return v===null?mem[k]:v}catch(e){return mem[k]}}
+function sset(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+
+var DATA=null,all=[],state={},custom=[],rate=36,filter="all";
+
+try{state=JSON.parse(sget("it-state")||"{}")}catch(e){state={}}
+try{custom=JSON.parse(sget("it-custom")||"[]")}catch(e){custom=[]}
+rate=parseFloat(sget("it-rate"))||36;
+
+/* 舊版有三段狀態，只保留「已買」 */
+(function(){
+  var changed=false;
+  for(var k in state){
+    if(state[k]==="got"){state[k]=true;changed=true}
+    else if(state[k]==="want"){delete state[k];changed=true}
+  }
+  if(changed)sset("it-state",JSON.stringify(state));
+})();
+
+function pstr(p){if(!p)return"—";return p[0]===p[1]?"€"+p[0]:"€"+p[0]+"–"+p[1]}
+function pmid(p){return p?(p[0]+p[1])/2:0}
+function on(k){return state[k]===true}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function eur(n){return Math.round(n*100)/100}
+function fmt(n){var r=Math.round(n*100)/100;return r%1===0?String(r):r.toFixed(2)}
+
+/* ---------- load ---------- */
+fetch("data.json",{cache:"no-cache"})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(function(d){DATA=d;render()})
+  .catch(function(e){
+    document.getElementById("main").innerHTML=
+      '<div class="call red" style="margin-top:30px"><b>清單載入失敗</b><br>找不到 data.json，或還沒連過網路建立離線快取。連上網路後重新整理即可。<br><span style="font-size:12px">('+e.message+')</span></div>';
+    document.getElementById("eyebrow").textContent="離線";
+  });
+
+/* ---------- render ---------- */
+function render(){
+  var m=DATA.meta;
+  document.getElementById("eyebrow").textContent=m.eyebrow;
+  document.getElementById("title").firstChild.nodeValue=m.title;
+  document.getElementById("subtitle").textContent=m.subtitle;
+  document.getElementById("route").textContent=m.route;
+  if(!sget("it-rate"))rate=m.defaultRate||36;
+  document.getElementById("rateIn").value=rate;
+
+  var chips='<button class="chip" data-f="all" aria-pressed="true">全部</button>'+
+            '<button class="chip" data-f="got" aria-pressed="false">✓ 已買</button>';
+  if(DATA.trip)chips+='<button class="chip" data-f="'+DATA.trip.id+'" aria-pressed="false">'+DATA.trip.chip+'</button>';
+  DATA.days.forEach(function(d){chips+='<button class="chip" data-f="'+d.id+'" aria-pressed="false">'+d.chip+'</button>'});
+  chips+='<button class="chip" data-f="'+DATA.info.id+'" aria-pressed="false">'+DATA.info.chip+'</button>';
+  if(DATA.weather)chips+='<button class="chip" data-f="'+DATA.weather.id+'" aria-pressed="false">'+DATA.weather.chip+'</button>';
+  if(DATA.lingo)chips+='<button class="chip" data-f="'+DATA.lingo.id+'" aria-pressed="false">'+DATA.lingo.chip+'</button>';
+  if(DATA.sos)chips+='<button class="chip sos-chip" data-f="'+DATA.sos.id+'" aria-pressed="false">'+DATA.sos.chip+'</button>';
+  document.getElementById("chips").innerHTML=chips;
+
+  var h="",seen={};
+
+  /* 行程總覽 */
+  if(DATA.trip){
+    var t=DATA.trip;
+    h+='<section data-s="'+t.id+'"><p class="daytag">'+t.tag+'</p><h2>'+t.title+'</h2><p class="sub">'+t.sub+'</p>';
+    h+='<h3><span>航班</span></h3>';
+    (t.flights||[]).forEach(function(f){
+      h+='<div class="flight"><div class="fl-h"><span class="fl-no">'+f.leg+'</span><span class="fl-rt">'+f.route+'</span></div>'+
+         '<div class="fl-t"><span class="arrow"></span><span class="fl-a">'+f.arr+'</span></div>'+
+         '<p class="fl-d">'+f.detail+'</p>'+
+         (f.note?'<p class="fl-n">'+f.note+'</p>':'')+'</div>';
+    });
+    h+='<h3><span>十日流程</span></h3><table class="itin">';
+    (t.itinerary||[]).forEach(function(r){
+      h+='<tr><td class="i-d">'+r[0]+'</td>'+
+         '<td class="i-t">'+r[1]+(r[2]?'<span class="i-n">'+r[2]+'</span>':'')+'</td></tr>';
+    });
+    h+='</table>';
+    (t.calls||[]).forEach(function(c){h+='<div class="call'+(c.red?" red":"")+'">'+c.html+'</div>'});
+    h+='</section>';
+  }
+
+  DATA.days.forEach(function(d){
+    h+='<section data-s="'+d.id+'"><p class="daytag">'+d.tag+'</p><h2>'+d.title+'</h2><p class="sub">'+d.sub+'</p>';
+    d.groups.forEach(function(g){
+      h+='<h3><span>'+g.h+'</span></h3>';
+      g.items.forEach(function(it){
+        var k=it.id;
+        if(!k){console.error("項目缺少 id：",it.n);return}
+        if(seen[k])console.error("id 重複：",k);
+        seen[k]=1;
+        all.push({k:k,n:it.n,p:it.p,day:d.id,dayName:d.title});
+        h+='<div class="item'+(on(k)?" on":"")+'" id="'+k+'"><div class="row" role="checkbox" aria-checked="'+(on(k)?"true":"false")+'" tabindex="0" data-k="'+k+'">'+
+          '<span class="box" aria-hidden="true"></span><div class="body">'+
+          '<span class="name">'+it.n+'</span>'+(it.must?'<span class="must-tag">必買</span>':'')+
+          '<p class="note">'+it.note+'</p>'+
+          (it.map?'<a class="map" href="'+it.map+'" target="_blank" rel="noopener">↗ 地圖</a>':'')+
+          '</div><div class="right">'+
+          '<div class="ph" data-ik="'+k+'"'+(it.img?' data-fb="'+it.img+'"':'')+' data-fbb="img/'+k+'" data-zoom="'+esc(it.n)+'">'+
+            '<img alt="'+esc(it.n)+'" loading="lazy"><span class="ph-add">＋</span>'+
+            '<button type="button" class="ph-del" aria-label="刪除圖片">×</button></div>'+
+          '<span class="price">'+pstr(it.p)+'</span></div></div></div>';
+      });
+    });
+    if(d.sights&&d.sights.length){
+      var sn=0;d.sights.forEach(function(s){sn+=s.items.length});
+      h+='<h3><span>必看</span><span class="cnt">'+sn+' 項</span></h3>';
+      d.sights.forEach(function(s,si){
+        h+='<details class="sight"><summary><span class="sg-tw"><span class="sg-p">'+s.place+'</span>'+
+           (s.note?'<span class="sg-n">'+s.note+'</span>':'')+'</span>'+
+           '<span class="sg-c">'+s.items.length+'</span></summary><div class="sg-body">';
+        s.items.forEach(function(x,xi){
+          h+='<div class="sg-i"><div class="sg-main">'+
+             (x.img?'<figure class="sg-fig"><img src="'+x.img+'" alt="'+x.n.replace(/"/g,"&quot;")+'" loading="lazy" decoding="async">'+
+               (x.credit?'<figcaption class="sg-cr">'+x.credit+'</figcaption>':'')+'</figure>':'')+
+             '<div class="sg-in">'+x.n+'</div>'+
+             (x.where?'<div class="sg-iw">📍 '+x.where+'</div>':'')+
+             (x.d?'<div class="sg-id">'+x.d+'</div>':'')+
+             (x.q?'<a class="sg-img" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(x.q)+'" target="_blank" rel="noopener">↗ 看圖</a>':'')+
+             '</div>'+
+             '<div class="ph" data-ik="sg-'+d.id+'-'+si+'-'+xi+'" data-fbb="img/sg-'+d.id+'-'+si+'-'+xi+'" data-zoom="'+esc(x.n)+'">'+
+               '<img alt="'+esc(x.n)+'" loading="lazy"><span class="ph-add">＋</span>'+
+               '<button type="button" class="ph-del" aria-label="刪除圖片">×</button></div>'+
+             '</div>';
+        });
+        h+='</div></details>';
+      });
+    }
+    if(d.stores&&d.stores.length){
+      h+='<h3><span>可逛的店</span></h3>';
+      d.stores.forEach(function(s){
+        h+='<div class="store'+(s.kind?" "+s.kind:"")+'"><div class="store-h"><span class="store-n">'+s.n+'</span><span class="store-r">'+s.r+'</span></div>'+
+        '<p class="store-d">'+s.addr+'<br>'+s.hrs+'</p><p class="store-note">'+s.note+'</p>'+
+        (s.map?'<a class="map" href="'+s.map+'" target="_blank" rel="noopener">↗ Google 地圖</a>':'')+'</div>';
+      });
+    }
+    if(d.food&&d.food.length){
+      h+='<h3><span>'+(d.foodH||"想吃可以去")+'</span><span class="cnt">'+d.food.length+' 間</span></h3>';
+      d.food.forEach(function(f){
+        h+='<div class="store"><div class="store-h"><span class="store-n">'+f.n+'</span><span class="store-r">'+f.r+'</span></div>'+
+        '<p class="store-note">'+f.d+'</p>'+
+        (f.map?'<a class="map" href="'+f.map+'" target="_blank" rel="noopener">↗ Google 地圖</a>':'')+'</div>';
+      });
+    }
+    (d.calls||[]).forEach(function(c){h+='<div class="call'+(c.red?" red":"")+'">'+c.html+'</div>'});
+
+    /* 自己加的 */
+    h+='<h3><span>自己加的</span><span class="cnt" id="cnt-'+d.id+'"></span></h3>'+
+       '<div id="cust-'+d.id+'"></div>'+
+       '<button class="addbtn" data-add="'+d.id+'">＋ 新增這天買的東西</button>'+
+       '<div class="addform" id="form-'+d.id+'">'+
+         '<div class="f-row">'+
+           '<input type="text" placeholder="買了什麼" data-n="'+d.id+'" maxlength="40">'+
+           '<input type="number" class="amt" placeholder="€ 金額" inputmode="decimal" step="0.01" min="0" data-p="'+d.id+'">'+
+         '</div>'+
+         '<div class="f-btns"><button class="f-ok" data-save="'+d.id+'">加入</button><button class="f-no" data-cancel="'+d.id+'">取消</button></div>'+
+       '</div>';
+    h+='</section>';
+  });
+  h+='<section data-s="'+DATA.info.id+'"><p class="daytag">'+DATA.info.tag+'</p><h2>'+DATA.info.title+'</h2>';
+  DATA.info.blocks.forEach(function(b){h+='<h3><span>'+b.h+'</span></h3><div class="call'+(b.red?" red":"")+'">'+b.html+'</div>'});
+  h+='</section>';
+
+  /* 天氣與行李 */
+  if(DATA.weather){
+    var wx=DATA.weather;
+    h+='<section data-s="'+wx.id+'"><p class="daytag">'+wx.tag+'</p><h2>'+wx.title+'</h2><p class="sub">'+wx.sub+'</p>';
+    if(wx.temps&&wx.temps.length){
+      h+='<h3><span>氣溫</span><span class="cnt">'+wx.temps.length+' 地 · 日均</span></h3>';
+      h+='<table class="wx"><thead><tr><th>城市</th><th>日</th><th>高</th><th>低</th><th>備註</th></tr></thead><tbody>';
+      wx.temps.forEach(function(r){
+        h+='<tr><td class="wx-c">'+r[0]+'</td><td class="wx-day">'+r[1]+'</td>'+
+           '<td class="wx-hi">'+r[2]+'</td><td class="wx-lo">'+r[3]+'</td>'+
+           '<td class="wx-n">'+(r[4]||'')+'</td></tr>';
+      });
+      h+='</tbody></table>';
+    }
+    wx.blocks.forEach(function(b){
+      h+='<h3><span>'+b.h+'</span></h3>';
+      b.items.forEach(function(x){
+        h+='<div class="sos-h"><div class="sos-n">'+x.n+'</div><div class="sos-d">'+x.d+'</div></div>';
+      });
+    });
+    h+='</section>';
+  }
+
+  /* 旅行用語 */
+  if(DATA.lingo){
+    var lg=DATA.lingo;
+    h+='<section data-s="'+lg.id+'"><p class="daytag">'+lg.tag+'</p><h2>'+lg.title+'</h2><p class="sub">'+lg.sub+'</p>';
+    lg.blocks.forEach(function(b){
+      h+='<h3><span>'+b.h+'</span><span class="cnt">'+b.items.length+'</span></h3>';
+      b.items.forEach(function(x){
+        h+='<div class="lg"><div class="lg-h"><span class="lg-it">'+x.it+'</span><span class="lg-zh">'+x.zh+'</span></div>'+
+           (x.pron&&x.pron!=="—"?'<div class="lg-pr">'+x.pron+'</div>':'')+
+           (x.note?'<div class="lg-n">'+x.note+'</div>':'')+'</div>';
+      });
+    });
+    h+='</section>';
+  }
+
+  /* 急難 */
+  if(DATA.sos){
+    var so=DATA.sos;
+    h+='<section data-s="'+so.id+'"><p class="daytag">'+so.tag+'</p><h2>'+so.title+'</h2><p class="sub">'+so.sub+'</p>';
+    so.blocks.forEach(function(b){
+      h+='<h3><span>'+b.h+'</span></h3>';
+      b.items.forEach(function(x){
+        if(b.kind==="tel"&&x.tel){
+          h+='<a class="sos-t" href="tel:'+x.tel+'"><span class="sos-tw"><span class="sos-n">'+x.n+'</span>'+
+             '<span class="sos-d">'+x.d+'</span></span><span class="sos-call">撥打</span></a>';
+        }else{
+          h+='<div class="sos-h"><div class="sos-n">'+x.n+'</div><div class="sos-d">'+x.d+'</div></div>';
+        }
+      });
+    });
+    h+='</section>';
+  }
+
+  document.getElementById("main").innerHTML=h;
+
+  document.getElementById("stamp").textContent=all.length+" 項";
+  document.getElementById("foot").innerHTML="清單 "+all.length+" 項 · 價格為 2024–2026 年網路資料，僅供參考<br>資料更新 "+m.updated+
+    '<br><span class="offline" id="netlab">檢查中</span>';
+
+  bind();
+  DATA.days.forEach(function(d){paintCustom(d.id)});
+  paint();
+  netlab();
+  fillPhotos();
+}
+
+/* ---------- custom items ---------- */
+function saveCustom(){sset("it-custom",JSON.stringify(custom))}
+function custOf(day){return custom.filter(function(c){return c.day===day})}
+function paintCustom(day){
+  var box=document.getElementById("cust-"+day);if(!box)return;
+  var list=custOf(day),h="";
+  if(!list.length){h='<p class="none-yet">還沒有紀錄。買了清單外的東西就加進來，會一起計入總額。</p>'}
+  list.forEach(function(c){
+    h+='<div class="cust"><span class="cust-n">'+esc(c.n)+'</span>'+
+       '<span class="cust-p">€'+fmt(c.p)+'</span>'+
+       '<button class="del" data-del="'+c.id+'" aria-label="刪除 '+esc(c.n)+'">&times;</button></div>';
+  });
+  box.innerHTML=h;
+  var sum=list.reduce(function(a,c){return a+c.p},0);
+  var cnt=document.getElementById("cnt-"+day);
+  if(cnt)cnt.textContent=list.length?list.length+" 項 · €"+fmt(sum):"";
+}
+function addCustom(day){
+  var ni=document.querySelector('[data-n="'+day+'"]'),pi=document.querySelector('[data-p="'+day+'"]');
+  var n=ni.value.trim(),p=parseFloat(pi.value);
+  if(!n){ni.focus();return}
+  if(!(p>=0)){pi.focus();return}
+  custom.push({id:"c"+Date.now()+Math.floor(Math.random()*1000),day:day,n:n,p:eur(p)});
+  saveCustom();
+  ni.value="";pi.value="";
+  document.getElementById("form-"+day).classList.remove("open");
+  paintCustom(day);paint();
+}
+
+/* ---------- photos（IndexedDB 存 webp，純本機） ---------- */
+var IDB=null;
+function idbOpen(){return new Promise(function(res,rej){
+  if(IDB)return res(IDB);
+  var r;try{r=indexedDB.open("italia-img",2)}catch(e){return rej(e)}
+  r.onupgradeneeded=function(){
+    var db=r.result;
+    if(!db.objectStoreNames.contains("img"))db.createObjectStore("img");
+    if(!db.objectStoreNames.contains("meta"))db.createObjectStore("meta");
+  };
+  r.onsuccess=function(){IDB=r.result;res(IDB)};
+  r.onerror=function(){rej(r.error)};
+})}
+function metaGet(key){return idbOpen().then(function(db){return new Promise(function(res,rej){
+  var t=db.transaction("meta","readonly").objectStore("meta").get(key);
+  t.onsuccess=function(){res(t.result||null)};t.onerror=function(){rej(t.error)};
+})})}
+function metaSet(key,val){return idbOpen().then(function(db){return new Promise(function(res,rej){
+  var t=db.transaction("meta","readwrite");t.objectStore("meta").put(val,key);
+  t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)};
+})})}
+function idbGet(key){return idbOpen().then(function(db){return new Promise(function(res,rej){
+  var t=db.transaction("img","readonly").objectStore("img").get(key);
+  t.onsuccess=function(){res(t.result||null)};t.onerror=function(){rej(t.error)};
+})})}
+function idbSet(key,blob){return idbOpen().then(function(db){return new Promise(function(res,rej){
+  var t=db.transaction("img","readwrite");t.objectStore("img").put(blob,key);
+  t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)};
+})})}
+function idbDel(key){return idbOpen().then(function(db){return new Promise(function(res,rej){
+  var t=db.transaction("img","readwrite");t.objectStore("img").delete(key);
+  t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)};
+})})}
+
+/* 置中裁正方 → 轉 webp（不支援時退回 jpeg） */
+function toWebp(file,size){return new Promise(function(res,rej){
+  var url=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){
+    var w=im.naturalWidth,ht=im.naturalHeight,side=Math.min(w,ht);
+    var c=document.createElement("canvas");c.width=size;c.height=size;
+    c.getContext("2d").drawImage(im,(w-side)/2,(ht-side)/2,side,side,0,0,size,size);
+    URL.revokeObjectURL(url);
+    c.toBlob(function(b){
+      if(b)return res(b);
+      c.toBlob(function(j){j?res(j):rej(new Error("轉檔失敗"))},"image/jpeg",0.85);
+    },"image/webp",0.85);
+  };
+  im.onerror=function(){URL.revokeObjectURL(url);rej(new Error("讀取圖片失敗"))};
+  im.src=url;
+})}
+
+function showPhoto(ph,src,fromIdb){
+  var img=ph.querySelector("img");
+  if(img._u){try{URL.revokeObjectURL(img._u)}catch(e){}img._u=null}
+  if(fromIdb)img._u=src;
+  img.src=src;ph.classList.add("has");
+}
+function clearPhoto(ph){
+  var img=ph.querySelector("img");
+  if(img._u){try{URL.revokeObjectURL(img._u)}catch(e){}img._u=null}
+  img.removeAttribute("src");ph.classList.remove("has");
+}
+function loadPhoto(ph){
+  idbGet(ph.dataset.ik).then(function(blob){
+    if(blob){showPhoto(ph,URL.createObjectURL(blob),true);return}
+    tryFallback(ph);
+  }).catch(function(){tryFallback(ph)});
+}
+function tryFallback(ph){
+  var cands=[];
+  if(ph.dataset.fb)cands.push(ph.dataset.fb);
+  if(ph.dataset.fbb)cands.push(ph.dataset.fbb+".webp",ph.dataset.fbb+".jpg");
+  (function next(i){
+    if(i>=cands.length){clearPhoto(ph);return}
+    var t=new Image();
+    t.onload=function(){showPhoto(ph,cands[i],false)};
+    t.onerror=function(){next(i+1)};
+    t.src=cands[i];
+  })(0);
+}
+function fillPhotos(){document.querySelectorAll(".ph").forEach(loadPhoto)}
+
+/* 把 IndexedDB 的圖打包成 zip（store 法，webp 本身已壓縮）→ 解壓丟進 img/ 即可跨裝置 */
+function crc32(u8){
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<u8.length;i++){crc^=u8[i];for(var j=0;j<8;j++)crc=(crc>>>1)^(0xEDB88320&-(crc&1))}
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function makeZip(files){
+  var enc=new TextEncoder(),parts=[],central=[],offset=0;
+  function u16(n){return [n&255,(n>>8)&255]}
+  function u32(n){return [n&255,(n>>8)&255,(n>>16)&255,(n>>24)&255]}
+  files.forEach(function(f){
+    var nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+    var lh=new Uint8Array([].concat(u32(0x04034b50),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(sz),u32(sz),u16(nm.length),u16(0)));
+    parts.push(lh,nm,f.data);
+    central.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(sz),u32(sz),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset))),nm);
+    offset+=lh.length+nm.length+f.data.length;
+  });
+  var cdSize=0;central.forEach(function(c){cdSize+=c.length});
+  var eocd=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdSize),u32(offset),u16(0)));
+  return new Blob(parts.concat(central).concat([eocd]),{type:"application/zip"});
+}
+function exportPhotos(){
+  idbOpen().then(function(db){
+    var items=[],cur=db.transaction("img","readonly").objectStore("img").openCursor();
+    cur.onsuccess=function(){
+      var c=cur.result;
+      if(c){items.push({key:c.key,blob:c.value});c.continue();return}
+      if(!items.length){alert("還沒有上傳任何圖片");return}
+      Promise.all(items.map(function(it){
+        return it.blob.arrayBuffer().then(function(ab){
+          var ext=it.blob.type==="image/png"?".png":(it.blob.type==="image/jpeg"?".jpg":".webp");
+          return {name:it.key+ext,data:new Uint8Array(ab)};
+        });
+      })).then(function(entries){
+        var url=URL.createObjectURL(makeZip(entries));
+        var a=document.createElement("a");a.href=url;a.download="italia-img.zip";
+        document.body.appendChild(a);a.click();a.remove();
+        setTimeout(function(){URL.revokeObjectURL(url)},1500);
+        alert("已匯出 "+entries.length+" 張圖為 italia-img.zip。\n解壓後把檔案全部丟進專案的 img/ 資料夾，commit 推上 GitHub，手機就看得到了。");
+      });
+    };
+    cur.onerror=function(){alert("讀取圖片失敗")};
+  }).catch(function(e){alert("匯出失敗："+(e&&e.message||e))});
+}
+
+/* ---------- 直接存檔到本機 img/（File System Access API，桌機 Chrome／Edge） ---------- */
+var DIRH=null;
+var _toastT=null;
+function toast(msg){
+  var t=document.getElementById("toast");
+  if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t)}
+  t.textContent=msg;t.classList.add("show");
+  if(_toastT)clearTimeout(_toastT);
+  _toastT=setTimeout(function(){t.classList.remove("show")},2800);
+}
+function getDir(){
+  if(DIRH)return Promise.resolve(DIRH);
+  return metaGet("dirHandle").then(function(h){DIRH=h||null;return DIRH}).catch(function(){return null});
+}
+function ensurePerm(h){
+  if(!h.queryPermission)return Promise.resolve(true);
+  return h.queryPermission({mode:"readwrite"}).then(function(p){
+    if(p==="granted")return true;
+    return h.requestPermission({mode:"readwrite"}).then(function(p2){return p2==="granted"});
+  }).catch(function(){return false});
+}
+/* 回傳 "ok" | "denied" | "none"（未連結）| "err" */
+function saveToFolder(key,blob){
+  return getDir().then(function(h){
+    if(!h)return "none";
+    return ensurePerm(h).then(function(ok){
+      if(!ok)return "denied";
+      return h.getFileHandle(key+".webp",{create:true})
+        .then(function(fh){return fh.createWritable()})
+        .then(function(w){return w.write(blob).then(function(){return w.close()})})
+        .then(function(){return "ok"});
+    });
+  }).catch(function(){return "err"});
+}
+function updateFolderUI(name){
+  var b=document.getElementById("linkFolder"),h=document.getElementById("folderHint");
+  if(!b||!h)return;
+  if(name){
+    b.textContent="✅ 已連結："+name+"（點可重新選）";
+    h.textContent="選圖後會自動存成 <id>.webp 進此資料夾，commit 推上 GitHub 即可跨裝置。";
+    h.classList.add("on");
+  }else{
+    b.textContent="🔗 連結本機 img/ 資料夾（選圖直接存 .webp）";
+    h.textContent="尚未連結：選圖只會存在 App 內，需另外用下方匯出。";
+    h.classList.remove("on");
+  }
+}
+function linkFolder(){
+  if(!window.showDirectoryPicker){
+    alert("此瀏覽器不支援直接存檔，請改用電腦版 Chrome 或 Edge；目前仍可用下方「匯出所有圖片」。");
+    return;
+  }
+  window.showDirectoryPicker({mode:"readwrite",id:"italia-img"}).then(function(h){
+    DIRH=h;
+    return metaSet("dirHandle",h).then(function(){
+      updateFolderUI(h.name);
+      toast("已連結資料夾："+h.name);
+    });
+  }).catch(function(e){if(e&&e.name!=="AbortError")alert("連結失敗："+(e.message||e))});
+}
+
+var pickTarget=null;
+function pickPhoto(ph){pickTarget=ph;var inp=document.getElementById("picker");inp.value="";inp.click()}
+function delPhoto(ph){idbDel(ph.dataset.ik).then(function(){loadPhoto(ph)}).catch(function(){clearPhoto(ph)})}
+document.getElementById("picker").addEventListener("change",function(){
+  var f=this.files&&this.files[0];if(!f||!pickTarget)return;
+  var ph=pickTarget,key=ph.dataset.ik;pickTarget=null;
+  toWebp(f,512).then(function(blob){
+    return idbSet(key,blob).then(function(){
+      showPhoto(ph,URL.createObjectURL(blob),true);
+      return saveToFolder(key,blob).then(function(r){
+        if(r==="ok")toast("已存入資料夾："+key+".webp");
+        else if(r==="denied")toast("資料夾授權被拒，已先存在 App 內（可用匯出）");
+        else if(r==="err")toast("寫入資料夾失敗，已先存在 App 內");
+      });
+    });
+  }).catch(function(e){alert("圖片處理失敗："+(e&&e.message||e))});
+});
+
+/* ---------- interaction ---------- */
+function bind(){
+  var main=document.getElementById("main");
+  main.addEventListener("click",function(e){
+    var t=e.target;
+    if(t.closest("a"))return;
+    var phDel=t.closest(".ph-del");
+    if(phDel){e.stopPropagation();delPhoto(phDel.closest(".ph"));return}
+    var ph=t.closest(".ph");
+    if(ph){e.stopPropagation();
+      if(ph.classList.contains("has")){openLB(ph.querySelector("img").src,ph.dataset.zoom||"")}
+      else{pickPhoto(ph)}
+      return;
+    }
+    var add=t.closest("[data-add]");
+    if(add){
+      var f=document.getElementById("form-"+add.dataset.add);
+      f.classList.add("open");
+      document.querySelector('[data-n="'+add.dataset.add+'"]').focus();
+      return;
+    }
+    var save=t.closest("[data-save]");if(save){addCustom(save.dataset.save);return}
+    var can=t.closest("[data-cancel]");
+    if(can){document.getElementById("form-"+can.dataset.cancel).classList.remove("open");return}
+    var del=t.closest("[data-del]");
+    if(del){
+      var id=del.dataset.del,it=custom.filter(function(c){return c.id===id})[0];
+      if(it&&confirm("刪除「"+it.n+"」？")){
+        custom=custom.filter(function(c){return c.id!==id});
+        saveCustom();paintCustom(it.day);paint();
+      }
+      return;
+    }
+    var r=t.closest(".row");if(r)toggle(r.dataset.k);
+  });
+  main.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){
+      var inp=e.target.closest("[data-n],[data-p]");
+      if(inp){e.preventDefault();addCustom(inp.dataset.n||inp.dataset.p);return}
+    }
+    var r=e.target.closest(".row");if(!r)return;
+    if(e.key===" "||e.key==="Enter"){e.preventDefault();toggle(r.dataset.k)}
+  });
+  document.querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false")});
+      c.setAttribute("aria-pressed","true");
+      filter=c.dataset.f;applyFilter();
+      if(c.scrollIntoView)c.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+  chipFade();
+}
+function chipFade(){
+  var box=document.getElementById("chips"),wrap=document.getElementById("chipsWrap");
+  if(!box||!wrap)return;
+  function upd(){
+    var max=box.scrollWidth-box.clientWidth;
+    wrap.classList.toggle("more",max-box.scrollLeft>4);
+    var pw=document.getElementById("chipProgWrap"),pi=document.getElementById("chipProg");
+    if(pw&&pi){
+      if(max>4){pw.style.display="block";pi.style.width=Math.max(8,Math.min(100,box.scrollLeft/max*100))+"%"}
+      else{pw.style.display="none"}
+    }
+  }
+  upd();
+  box.addEventListener("scroll",upd,{passive:true});
+  window.addEventListener("resize",upd);
+}
+function toggle(k){
+  if(on(k))delete state[k];else state[k]=true;
+  sset("it-state",JSON.stringify(state));
+  var el=document.getElementById(k);
+  el.classList.toggle("on",on(k));
+  el.querySelector(".row").setAttribute("aria-checked",on(k)?"true":"false");
+  paint();
+  if(filter==="got")applyFilter();
+}
+function applyFilter(){
+  var gotMode=filter==="got";
+  document.querySelectorAll("section").forEach(function(s){
+    s.classList.toggle("hidden",!gotMode&&filter!=="all"&&s.dataset.s!==filter);
+  });
+  document.querySelectorAll(".item").forEach(function(i){
+    i.classList.toggle("hidden",gotMode&&!i.classList.contains("on"));
+  });
+  if(gotMode){
+    document.querySelectorAll("section").forEach(function(s){
+      if(s.dataset.s==="info"||s.dataset.s==="sos"||s.dataset.s==="trip"||s.dataset.s==="lingo"||s.dataset.s==="weather"){s.classList.add("hidden");return}
+      var hasItems=s.querySelectorAll(".item:not(.hidden)").length>0;
+      var hasCust=custOf(s.dataset.s).length>0;
+      s.classList.toggle("hidden",!hasItems&&!hasCust);
+    });
+  }
+}
+
+/* ---------- totals ---------- */
+function paint(){
+  var n=0,sum=0,lines="";
+  all.forEach(function(i){
+    if(on(i.k)){n++;sum+=pmid(i.p);
+      lines+='<div class="leader"><span class="l-n">'+i.n+'</span><span class="dots"></span><span class="l-p">'+pstr(i.p)+'</span></div>'}
+  });
+  var cn=custom.length,cs=0,clines="";
+  custom.forEach(function(c){
+    cs+=c.p;
+    var day=(all.filter(function(a){return a.day===c.day})[0]||{}).dayName||c.day;
+    clines+='<div class="leader"><span class="l-n">'+esc(c.n)+'<span class="l-d">'+esc(day)+'</span></span><span class="dots"></span><span class="l-p">€'+fmt(c.p)+'</span></div>';
+  });
+
+  var tot=sum+cs;
+  document.getElementById("count").textContent=(n+cn)+" 項";
+  document.getElementById("eur").textContent=fmt(tot);
+  document.getElementById("twd").textContent="NT$"+Math.round(tot*rate).toLocaleString();
+  document.getElementById("fill").style.width=(all.length?n/all.length*100:0)+"%";
+
+  var out="";
+  if(n)out+='<p class="grp-h">清單項目 · '+n+' 項</p>'+lines+'<div class="subt"><span>小計（估算）</span><span>€'+fmt(sum)+'</span></div>';
+  if(cn)out+='<p class="grp-h">自己加的 · '+cn+' 項</p>'+clines+'<div class="subt"><span>小計（實付）</span><span>€'+fmt(cs)+'</span></div>';
+  if(out)out+='<div class="total"><span>合計</span><span>€'+fmt(tot)+' · NT$'+Math.round(tot*rate).toLocaleString()+'</span></div>';
+  else out='<p class="empty">還沒有任何紀錄。<br>買到清單上的東西就打勾，<br>清單外的用「＋ 新增」加進來。</p>';
+  document.getElementById("lines").innerHTML=out;
+}
+
+/* ---------- sheet ---------- */
+var sheet=document.getElementById("sheet");
+document.getElementById("open").addEventListener("click",function(){sheet.classList.add("open")});
+document.getElementById("close").addEventListener("click",function(){sheet.classList.remove("open")});
+sheet.addEventListener("click",function(e){if(e.target===sheet)sheet.classList.remove("open")});
+var lb=document.getElementById("lb");
+function openLB(src,cap){
+  document.getElementById("lbImg").src=src;
+  document.getElementById("lbImg").alt=cap||"";
+  document.getElementById("lbCap").textContent=cap||"";
+  lb.classList.add("open");
+}
+lb.addEventListener("click",function(){lb.classList.remove("open")});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape")return;
+  if(lb.classList.contains("open"))lb.classList.remove("open");
+  else sheet.classList.remove("open");
+});
+document.getElementById("rateIn").addEventListener("input",function(){
+  var v=parseFloat(this.value);if(v>0){rate=v;sset("it-rate",v);paint()}
+});
+document.getElementById("exportImg").addEventListener("click",exportPhotos);
+document.getElementById("linkFolder").addEventListener("click",linkFolder);
+/* 載入時還原連結狀態（不在此要求授權，改在實際寫檔時才問） */
+if(!window.showDirectoryPicker){
+  var _lf=document.getElementById("linkFolder");
+  _lf.disabled=true;_lf.style.opacity=".55";
+  _lf.textContent="此瀏覽器不支援直接存檔（請用電腦版 Chrome／Edge）";
+  document.getElementById("folderHint").textContent="仍可用下方「匯出所有圖片」打包後放進 img/。";
+}else{
+  getDir().then(function(h){updateFolderUI(h?h.name:null)}).catch(function(){});
+}
+document.getElementById("reset").addEventListener("click",function(){
+  if(confirm("清除所有打勾和自己加的項目？")){
+    state={};custom=[];sset("it-state","{}");saveCustom();
+    document.querySelectorAll(".item").forEach(function(i){
+      i.classList.remove("on");i.querySelector(".row").setAttribute("aria-checked","false");
+    });
+    DATA.days.forEach(function(d){paintCustom(d.id)});
+    paint();applyFilter();
+  }
+});
+
+/* ---------- offline ---------- */
+function netlab(){
+  var el=document.getElementById("netlab");if(!el)return;
+  function upd(){el.textContent=navigator.onLine?"已可離線使用":"離線中 · 清單仍可用"}
+  upd();window.addEventListener("online",upd);window.addEventListener("offline",upd);
+}
+if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+}
+</script>
+</body>
+</html>
