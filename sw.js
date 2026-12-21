@@ -1,7 +1,7 @@
 /* 義大利購物清單 — 離線快取
    改完 data.json 或 index.html 後，把 VERSION 加一，
    使用者下次連網開啟時就會自動更新。 */
-const VERSION = "v33";
+const VERSION = "v34";
 const CACHE = "italia-" + VERSION;
 
 const CORE = [
@@ -9,7 +9,8 @@ const CORE = [
   "./index.html",
   "./data.json",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./apple-touch-icon.png"
 ];
 
 // 安裝：抓下核心檔案
@@ -39,15 +40,22 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   const sameOrigin = url.origin === self.location.origin;
 
-  // 圖片：快取優先，省流量也讓離線看得到
+  // 圖片：先用快取立刻顯示，同時在背景向網路要最新版
+  // 新放的照片或換過的照片，下次連網開啟就會出現，不用改 VERSION。
+  // 只快取成功的回應，所以「還沒放照片」的結果不會被記住。
   if (sameOrigin && /\.(jpe?g|png|webp|avif|gif)$/i.test(url.pathname)) {
-    e.respondWith(
-      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy));
+    const hitP = caches.match(req);
+    const netP = fetch(req)
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+        }
         return res;
-      }))
-    );
+      })
+      .catch(() => hitP);
+    e.waitUntil(netP.then(() => {}, () => {}));
+    e.respondWith(hitP.then((hit) => hit || netP));
     return;
   }
 
@@ -56,8 +64,10 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
           return res;
         })
         .catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
