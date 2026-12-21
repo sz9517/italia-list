@@ -290,6 +290,63 @@ footer{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-soft
 .offline{display:inline-block;margin-top:6px;padding:2px 8px;border:1px solid var(--rule);border-radius:999px;font-size:10px}
 .hidden{display:none !important}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+
+/* ===== 城市主題色（讓每一天有自己的顏色） ===== */
+header{position:relative}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(90deg,#009246 0 33.3%,#FBFAF6 33.3% 66.6%,#CE2B37 66.6%)}
+.chip{border-radius:999px}
+.day-chip{border-color:color-mix(in srgb,var(--city) 35%,transparent);color:var(--city)}
+.day-chip::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--city);margin-right:7px;vertical-align:1px}
+.day-chip[aria-pressed="true"]{background:var(--city);border-color:var(--city);color:#fff}
+.day-chip[aria-pressed="true"]::before{background:#fff}
+
+section.day{padding-top:30px}
+.dayhead{position:relative;background:var(--city);color:#fff;border-radius:14px;padding:22px 20px 20px;margin:0 0 6px;overflow:hidden;
+  box-shadow:0 10px 24px -14px color-mix(in srgb,var(--city) 80%,#000)}
+.dayhead::before{content:"";position:absolute;left:-30px;top:-30px;width:140px;height:140px;border-radius:50%;
+  background:rgba(255,255,255,.10);box-shadow:40px 70px 0 -10px rgba(255,255,255,.06);pointer-events:none}
+.dayhead::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(circle at 44% 16%,rgba(255,255,255,.20) 0 4px,transparent 4.5px),
+  radial-gradient(circle at 58% 34%,rgba(255,255,255,.10) 0 10px,transparent 10.5px),
+  radial-gradient(circle at 52% 78%,rgba(255,255,255,.14) 0 6px,transparent 6.5px),
+  radial-gradient(circle at 33% 90%,rgba(255,255,255,.18) 0 3px,transparent 3.5px),
+  radial-gradient(circle at 8% 70%,rgba(255,255,255,.16) 0 2.5px,transparent 3px),
+  radial-gradient(circle at 66% 12%,transparent 0 6px,rgba(255,255,255,.22) 6.5px 7.8px,transparent 8.3px),
+  radial-gradient(circle at 22% 56%,transparent 0 4px,rgba(255,255,255,.16) 4.5px 5.6px,transparent 6px)}
+.dayhead>p,.dayhead>h2{position:relative;z-index:1}
+.dayhead{padding-right:136px;min-height:132px}
+.dayhead h2{font-size:30px}
+.city-art{position:absolute;right:-22px;bottom:6px;width:132px;height:104px;overflow:visible;opacity:.55;
+  -webkit-mask-image:linear-gradient(to right,#000 35%,transparent 100%);mask-image:linear-gradient(to right,#000 35%,transparent 100%)}
+.city-art path,.city-art circle{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.city-art .f{fill:rgba(255,255,255,.14);stroke:none}
+.city-art .t{stroke-width:1.1;opacity:.85}
+.city-art .w{fill:#fff;stroke:#fff;stroke-width:.8}
+@media (max-width:380px){.dayhead{padding-right:112px}.city-art{width:108px;height:85px;right:-18px}.dayhead h2{font-size:27px}}
+.dayhead .daytag{color:rgba(255,255,255,.78)}
+.dayhead h2{color:#fff}
+.dayhead .sub{color:rgba(255,255,255,.88);margin:6px 0 0}
+section.day h3{color:var(--city);border-bottom:2px solid color-mix(in srgb,var(--city) 22%,transparent)}
+section.day .price{color:var(--city)}
+section.day .item.on .box{border-color:var(--city);background:var(--city)}
+section.day .box{border-color:color-mix(in srgb,var(--city) 35%,var(--rule))}
+section.day .map{color:var(--city);border-bottom-color:var(--city)}
+section.day .ph{background:color-mix(in srgb,var(--city) 7%,var(--paper))}
+section.day .ph-add{color:var(--city)}
+section.day .addbtn{color:var(--city);border-color:color-mix(in srgb,var(--city) 40%,var(--rule))}
+
+.store{border-radius:10px;border:none;border-left:4px solid var(--gold);background:var(--paper-2)}
+.store.pick{border-left-color:#2E8B57;background:#EEF6EF}
+.store.avoid{border-left-color:var(--red);background:#FBEDEA}
+.store-r{background:#fff;border-radius:999px;padding:1px 8px}
+.sight{border-radius:10px;border-color:color-mix(in srgb,var(--city,#14463A) 25%,var(--rule))}
+.sight summary{background:color-mix(in srgb,var(--city,#14463A) 9%,var(--paper))}
+.sg-c{color:var(--city,var(--gold))}
+.call{border-style:solid;border-radius:10px;background:#F5F1E4;border-color:transparent}
+.call.red{background:#FBEDEA;border-color:transparent;border-left:4px solid var(--red)}
+.must-tag{border-radius:999px;padding:1px 8px}
+.flight{background:#EEF4F1;border-radius:10px;border-left-width:4px}
 </style>
 </head>
 <body>
@@ -365,6 +422,22 @@ rate=parseFloat(sget("it-rate"))||36;
   if(changed)sset("it-state",JSON.stringify(state));
 })();
 
+/* 每座城市的主題色：data.json 的 day 可用 "color" 覆蓋 */
+var CITY={d2:"#8C2F39",d3:"#127A8A",d4:"#3F6EA6",d5:"#C0562A",d6:"#6E7F2A",d7:"#B0352B",d8:"#2B3F66",mk:"#AD8A3E"};
+/* 卡片右側的城市地標線稿（白線，跟著卡片顏色） */
+var ART_OF={d2:"verona",d3:"venice",d4:"pisa",d5:"florence",d6:"tuscany",d7:"rome",d8:"milan",mk:"market"};
+var CITY_ART={
+  pisa:"<g transform=\"rotate(5.5 70 100)\"><path class=\"f\" d=\"M55 26h30v74H55z\"/><path d=\"M55 26h30v74H55zM55 30h30M55 40h30M55 50h30M55 60h30M55 70h30M55 80h30M55 90h30M51 100h38\"/><path class=\"t\" d=\"M57.5 39v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M66.0 39v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M74.5 39v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M57.5 49v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M66.0 49v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M74.5 49v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M57.5 59v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M66.0 59v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M74.5 59v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M57.5 69v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M66.0 69v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M74.5 69v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M57.5 79v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M66.0 79v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M74.5 79v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M57.5 89v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M66.0 89v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M74.5 89v-4.5a2.5 2.5 0 0 1 5.0 0v4.5M61 99v-6a3 3 0 0 1 6 0v6M73 99v-6a3 3 0 0 1 6 0v6\"/><path class=\"f\" d=\"M59 26V15h22v11z\"/><path d=\"M59 26V15h22v11M57 15h26M63 25v-5a2 2 0 0 1 4 0v5M73 25v-5a2 2 0 0 1 4 0v5M63 15q7-6 14 0\"/></g><path d=\"M18 101h104\"/>",
+  rome:"<path class=\"f\" d=\"M12 98V26h58v10h26v18h20v20h12v24z\"/><path d=\"M12 98V26h58v10h26v18h20v20h12v24M12 74h116M12 54h104M12 36h84M16.0 98v-13.7a4.3 4.3 0 0 1 8.6 0v13.7M28.8 98v-13.7a4.3 4.3 0 0 1 8.6 0v13.7M41.6 98v-13.7a4.3 4.3 0 0 1 8.6 0v13.7M54.4 98v-13.7a4.3 4.3 0 0 1 8.6 0v13.7M67.2 98v-13.7a4.3 4.3 0 0 1 8.6 0v13.7M80.0 98v-13.7a4.3 4.3 0 0 1 8.6 0v13.7M92.8 98v-13.7a4.3 4.3 0 0 1 8.6 0v13.7M105.6 98v-13.7a4.3 4.3 0 0 1 8.6 0v13.7M16.0 74v-10.7a4.3 4.3 0 0 1 8.6 0v10.7M28.8 74v-10.7a4.3 4.3 0 0 1 8.6 0v10.7M41.6 74v-10.7a4.3 4.3 0 0 1 8.6 0v10.7M54.4 74v-10.7a4.3 4.3 0 0 1 8.6 0v10.7M67.2 74v-10.7a4.3 4.3 0 0 1 8.6 0v10.7M80.0 74v-10.7a4.3 4.3 0 0 1 8.6 0v10.7M92.8 74v-10.7a4.3 4.3 0 0 1 8.6 0v10.7M16.0 54v-8.7a4.3 4.3 0 0 1 8.6 0v8.7M28.8 54v-8.7a4.3 4.3 0 0 1 8.6 0v8.7M41.6 54v-8.7a4.3 4.3 0 0 1 8.6 0v8.7M54.4 54v-8.7a4.3 4.3 0 0 1 8.6 0v8.7M67.2 54v-8.7a4.3 4.3 0 0 1 8.6 0v8.7M80.0 54v-8.7a4.3 4.3 0 0 1 8.6 0v8.7\"/><path class=\"t\" d=\"M18 33v-4h5v4zM28 33v-4h5v4zM38 33v-4h5v4zM48 33v-4h5v4zM58 33v-4h5v4z\"/><path d=\"M128 74l-4 6 3 4-5 6M116 54l-3 5 2 4M96 36l-2 5 3 3M6 99h128\"/>",
+  florence:"<path class=\"f\" d=\"M38 62Q40 26 62 21Q84 26 86 62z\"/><path d=\"M38 62Q40 26 62 21Q84 26 86 62M62 21v41M50 61Q50 32 62 21M74 61Q74 32 62 21M36 62h52\"/><path d=\"M58 21v-7h8v7M57 14h10M62 14V6M62 4.5a1.5 1.5 0 1 0 0.01 0\"/><path d=\"M40 62v12h44V62M46 68a2 2 0 1 0 4 0a2 2 0 1 0-4 0M60 68a2 2 0 1 0 4 0a2 2 0 1 0-4 0M74 68a2 2 0 1 0 4 0a2 2 0 1 0-4 0\"/><path class=\"f\" d=\"M18 98V80l12-6h66v24z\"/><path d=\"M18 98V80l12-6h66M24 98v-9a4 4 0 0 1 8 0v9M40 98v-9a4 4 0 0 1 8 0v9M56 98v-12a6 6 0 0 1 12 0v12M76 98v-9a4 4 0 0 1 8 0v9\"/><path class=\"f\" d=\"M100 98V24h18v74z\"/><path d=\"M100 98V24h18v74M98 24h22M100 30h18M100 60h18M100 80h18M104 50v-12a5 5 0 0 1 10 0v12M105 74v-8a4 4 0 0 1 8 0v8M106 92v-6a3 3 0 0 1 6 0v6M8 99h124\"/>",
+  venice:"<path class=\"f\" d=\"M10 78L58 58h24l48 20v6h-6Q70 44 16 84h-6z\"/><path d=\"M10 78L58 58M82 58l48 20M10 84h120M10 78v6M130 78v6M16 84Q70 44 124 84\"/><path class=\"t\" d=\"M22 76.3v-6a2.5 2.5 0 0 1 5 0v6M30 73.6v-6a2.5 2.5 0 0 1 5 0v6M38 70.8v-6a2.5 2.5 0 0 1 5 0v6M46 68.1v-6a2.5 2.5 0 0 1 5 0v6M89 64.0v-6a2.5 2.5 0 0 1 5 0v6M97 66.7v-6a2.5 2.5 0 0 1 5 0v6M105 69.5v-6a2.5 2.5 0 0 1 5 0v6M113 72.2v-6a2.5 2.5 0 0 1 5 0v6\"/><path class=\"f\" d=\"M58 60V44h24v16z\"/><path d=\"M58 60V44h24v16M54 46l16-10 16 10M64 60v-8a6 6 0 0 1 12 0v8\"/><path d=\"M28 100q42 9 84-6M28 100l-4-4M112 94l4-6 4 1-3 3M100 97v-14M96 83l8-2M58 99l-6 10\"/><path class=\"t\" d=\"M14 106q6-3 12 0t12 0M86 108q6-3 12 0t12 0\"/>",
+  verona:"<path class=\"f\" d=\"M8 96V58Q70 48 132 58V96z\"/><path d=\"M8 96V58Q70 48 132 58V96M8 77Q70 68 132 77M4 97h132M12.0 96v-11.5a3.5 3.5 0 0 1 7.0 0v11.5M22.6 96v-11.5a3.5 3.5 0 0 1 7.0 0v11.5M33.2 96v-11.5a3.5 3.5 0 0 1 7.0 0v11.5M43.8 96v-11.5a3.5 3.5 0 0 1 7.0 0v11.5M54.4 96v-11.5a3.5 3.5 0 0 1 7.0 0v11.5M65.0 96v-11.5a3.5 3.5 0 0 1 7.0 0v11.5M75.6 96v-11.5a3.5 3.5 0 0 1 7.0 0v11.5M86.2 96v-11.5a3.5 3.5 0 0 1 7.0 0v11.5M96.8 96v-11.5a3.5 3.5 0 0 1 7.0 0v11.5M107.4 96v-11.5a3.5 3.5 0 0 1 7.0 0v11.5M118.0 96v-11.5a3.5 3.5 0 0 1 7.0 0v11.5\"/><path class=\"t\" d=\"M12.0 76v-8.5a3.5 3.5 0 0 1 7.0 0v8.5M22.6 76v-8.5a3.5 3.5 0 0 1 7.0 0v8.5M33.2 76v-8.5a3.5 3.5 0 0 1 7.0 0v8.5M43.8 76v-8.5a3.5 3.5 0 0 1 7.0 0v8.5M54.4 76v-8.5a3.5 3.5 0 0 1 7.0 0v8.5M65.0 76v-8.5a3.5 3.5 0 0 1 7.0 0v8.5M75.6 76v-8.5a3.5 3.5 0 0 1 7.0 0v8.5M86.2 76v-8.5a3.5 3.5 0 0 1 7.0 0v8.5M96.8 76v-8.5a3.5 3.5 0 0 1 7.0 0v8.5M107.4 76v-8.5a3.5 3.5 0 0 1 7.0 0v8.5M118.0 76v-8.5a3.5 3.5 0 0 1 7.0 0v8.5\"/><path class=\"f\" d=\"M20 58V22h32v35\"/><path d=\"M20 58V22h32v35M20 40h32M18 22h36\"/><path class=\"t\" d=\"M23.0 57v-10.0a3.0 3.0 0 0 1 6.0 0v10.0M32.0 57v-10.0a3.0 3.0 0 0 1 6.0 0v10.0M41.0 57v-10.0a3.0 3.0 0 0 1 6.0 0v10.0M23.0 39v-10.0a3.0 3.0 0 0 1 6.0 0v10.0M32.0 39v-10.0a3.0 3.0 0 0 1 6.0 0v10.0M41.0 39v-10.0a3.0 3.0 0 0 1 6.0 0v10.0\"/>",
+  tuscany:"<circle class=\"f\" cx=\"96\" cy=\"26\" r=\"11\"/><circle cx=\"96\" cy=\"26\" r=\"11\"/><path class=\"f\" d=\"M0 84Q34 62 70 78T140 70V110H0z\"/><path d=\"M0 84Q34 62 70 78T140 70M0 100Q46 84 88 96T140 92\"/><path class=\"f\" d=\"M30 82C25 68.0 27.0 50.0 30 42C33.0 50.0 35 68.0 30 82zM40 84C35 73.5 37.0 60.0 40 54C43.0 60.0 45 73.5 40 84zM108 72C103 59.4 105.0 43.2 108 36C111.0 43.2 113 59.4 108 72zM117 74C112 64.2 114.0 51.599999999999994 117 46C120.0 51.599999999999994 122 64.2 117 74z\"/><path d=\"M30 82C25 68.0 27.0 50.0 30 42C33.0 50.0 35 68.0 30 82zM40 84C35 73.5 37.0 60.0 40 54C43.0 60.0 45 73.5 40 84zM108 72C103 59.4 105.0 43.2 108 36C111.0 43.2 113 59.4 108 72zM117 74C112 64.2 114.0 51.599999999999994 117 46C120.0 51.599999999999994 122 64.2 117 74z\"/><path d=\"M58 74V62h16v12M56 62l10-6 10 6M77 74V52h6v22M76 52h8M64 74v-5h4v5\"/><path class=\"t\" d=\"M86 110Q80 98 96 92T112 84\"/>",
+  milan:"<path class=\"f\" d=\"M20 98V66l14-10 12 6 24-22 24 22 12-6 14 10v32z\"/><path d=\"M20 98V66l14-10 12 6 24-22 24 22 12-6 14 10v32M14 99h112\"/><path d=\"M22 66V46M34 66V40M46 66V36M58 66V30M82 66V30M94 66V36M106 66V40M118 66V46M70 40V14M67 20h6\"/><path class=\"w\" d=\"M20.3 46L22 40L23.7 46zM32.3 40L34 34L35.7 40zM44.3 36L46 30L47.7 36zM56.3 30L58 24L59.7 30zM80.3 30L82 24L83.7 30zM92.3 36L94 30L95.7 36zM104.3 40L106 34L107.7 40zM116.3 46L118 40L119.7 46zM68 14l2-8 2 8z\"/><path d=\"M30 98v-12l4-6 4 6v12M50 98v-14l5-7 5 7v14M64 98v-18l6-8 6 8v18M80 98v-14l5-7 5 7v14M102 98v-12l4-6 4 6v12\"/><path class=\"t\" d=\"M64 64l6-8 6 8v8h-12zM40 74l4-6 4 6v6h-8zM92 74l4-6 4 6v6h-8z\"/>",
+  market:"<path class=\"f\" d=\"M48 98l7-26h30l7 26z\"/><path class=\"f\" d=\"M56 66l5-24h18l5 24z\"/><path d=\"M48 98l7-26h30l7 26zM55 72l1-6h28l1 6M56 66l5-24h18l5 24M62 98l3-26M78 98l-3-26M66 66l1-24M74 66l-1-24\"/><path d=\"M61 42q9-9 18 0M70 34v-3M79 44l10-5 1 4-8 3M84 48q16 0 13 22l-8-1\"/><path class=\"t\" d=\"M64 26q-4-5 0-10t0-10M74 26q-4-5 0-10t0-10M38 99h64\"/>"
+};
+function artOf(d){var a=CITY_ART[d.art||ART_OF[d.id]];return a?'<svg class="city-art" viewBox="0 0 140 110" aria-hidden="true" focusable="false">'+a+'</svg>':""}
+function cityOf(d){return d.color||CITY[d.id]||"#14463A"}
 function pstr(p){if(!p)return"—";return p[0]===p[1]?"€"+p[0]:"€"+p[0]+"–"+p[1]}
 function pmid(p){return p?(p[0]+p[1])/2:0}
 function on(k){return state[k]===true}
@@ -395,7 +468,7 @@ function render(){
   var chips='<button class="chip" data-f="all" aria-pressed="true">全部</button>'+
             '<button class="chip" data-f="got" aria-pressed="false">✓ 已買</button>';
   if(DATA.trip)chips+='<button class="chip" data-f="'+DATA.trip.id+'" aria-pressed="false">'+DATA.trip.chip+'</button>';
-  DATA.days.forEach(function(d){chips+='<button class="chip" data-f="'+d.id+'" aria-pressed="false">'+d.chip+'</button>'});
+  DATA.days.forEach(function(d){chips+='<button class="chip day-chip" style="--city:'+cityOf(d)+'" data-f="'+d.id+'" aria-pressed="false">'+d.chip+'</button>'});
   chips+='<button class="chip" data-f="'+DATA.info.id+'" aria-pressed="false">'+DATA.info.chip+'</button>';
   if(DATA.weather)chips+='<button class="chip" data-f="'+DATA.weather.id+'" aria-pressed="false">'+DATA.weather.chip+'</button>';
   if(DATA.lingo)chips+='<button class="chip" data-f="'+DATA.lingo.id+'" aria-pressed="false">'+DATA.lingo.chip+'</button>';
@@ -426,7 +499,7 @@ function render(){
   }
 
   DATA.days.forEach(function(d){
-    h+='<section data-s="'+d.id+'"><p class="daytag">'+d.tag+'</p><h2>'+d.title+'</h2><p class="sub">'+d.sub+'</p>';
+    h+='<section class="day" data-s="'+d.id+'" style="--city:'+cityOf(d)+'"><div class="dayhead"><p class="daytag">'+d.tag+'</p><h2>'+d.title+'</h2><p class="sub">'+d.sub+'</p>'+artOf(d)+'</div>';
     d.groups.forEach(function(g){
       h+='<h3><span>'+g.h+'</span></h3>';
       g.items.forEach(function(it){
