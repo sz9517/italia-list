@@ -20,6 +20,8 @@ img/flo-smn-soap.jpg
 
 **Desktop Chrome / Edge — save straight into this folder (recommended).** Open **明細 → 🔗 連結本機 img/ 資料夾**, pick this `img/` folder once (grant write permission). From then on, tapping a box next to an item / sight and choosing a photo writes it here directly as `<id>.webp` (e.g. `flo-smn-soap.webp`, `sg-d5-0-1.webp`) — no zip, no unzip. Just `git add img/`, commit, and push. The in-app copy (IndexedDB) is kept too, so the photo also shows on the device you uploaded from.
 
+**No folder linked — automatic download.** If no folder is linked (or writing to it fails), choosing a photo also downloads a copy already named `<id>.webp` (or `<id>.jpg` if the browser can't make webp) into the browser's Downloads folder. Move those files into this folder, commit, and push — no renaming needed. Chrome may ask once whether the site can download multiple files; allow it. If a file with the same name is already in Downloads, the browser adds ` (1)` to the new one, so remove old copies before replacing a photo.
+
 **Any other browser (incl. mobile) — zip export.** Upload photos in the app, then open **明細 → ⬇ 匯出所有圖片**. You get `italia-img.zip` with every photo already named by `id`. Unzip the files straight into this folder, commit, and push — then the photos show on **every** device, not just the one you uploaded from.
 
 Sight photos use the key `sg-<dayId>-<sightIndex>-<itemIndex>`.

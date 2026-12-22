@@ -394,7 +394,7 @@ section.day .addbtn{color:var(--city);border-color:color-mix(in srgb,var(--city)
       <span>TWD</span>
     </div>
     <button class="reset" id="linkFolder">🔗 連結本機 img/ 資料夾（選圖直接存 .webp）</button>
-    <p class="folderhint" id="folderHint">尚未連結：選圖只會存在 App 內，需另外用下方匯出。</p>
+    <p class="folderhint" id="folderHint">尚未連結：選圖時會同時下載一張檔名正確的圖到下載資料夾，之後一起放進 img/ 即可。</p>
     <button class="reset" id="exportImg">⬇ 匯出所有圖片（.zip → 放進 img/ 推上 GitHub 可跨裝置）</button>
     <button class="reset" id="reset">清除所有紀錄</button>
   </div>
@@ -847,7 +847,7 @@ function updateFolderUI(name){
     h.classList.add("on");
   }else{
     b.textContent="🔗 連結本機 img/ 資料夾（選圖直接存 .webp）";
-    h.textContent="尚未連結：選圖只會存在 App 內，需另外用下方匯出。";
+    h.textContent="尚未連結：選圖時會同時下載一張檔名正確的圖到下載資料夾，之後一起放進 img/ 即可。";
     h.classList.remove("on");
   }
 }
@@ -865,6 +865,16 @@ function linkFolder(){
   }).catch(function(e){if(e&&e.name!=="AbortError")alert("連結失敗："+(e.message||e))});
 }
 
+/* 沒連結資料夾時：選圖同時下載一張 <id>.webp（或 .jpg）到瀏覽器的下載資料夾，檔名直接可放進 img/ */
+function downloadPhoto(key,blob){
+  var name=key+(blob.type==="image/jpeg"?".jpg":".webp");
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},1500);
+  return name;
+}
+
 var pickTarget=null;
 function pickPhoto(ph){pickTarget=ph;var inp=document.getElementById("picker");inp.value="";inp.click()}
 function delPhoto(ph){idbDel(ph.dataset.ik).then(function(){loadPhoto(ph)}).catch(function(){clearPhoto(ph)})}
@@ -875,9 +885,11 @@ document.getElementById("picker").addEventListener("change",function(){
     return idbSet(key,blob).then(function(){
       showPhoto(ph,URL.createObjectURL(blob),true);
       return saveToFolder(key,blob).then(function(r){
-        if(r==="ok")toast("已存入資料夾："+key+".webp");
-        else if(r==="denied")toast("資料夾授權被拒，已先存在 App 內（可用匯出）");
-        else if(r==="err")toast("寫入資料夾失敗，已先存在 App 內");
+        if(r==="ok"){toast("已存入資料夾："+key+".webp");return}
+        var nm=downloadPhoto(key,blob);
+        if(r==="denied")toast("資料夾授權被拒，已改下載："+nm);
+        else if(r==="err")toast("寫入資料夾失敗，已改下載："+nm);
+        else toast("已下載："+nm+"（之後一起放進 img/）");
       });
     });
   }).catch(function(e){alert("圖片處理失敗："+(e&&e.message||e))});
