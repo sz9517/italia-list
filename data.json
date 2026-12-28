@@ -5,7 +5,7 @@
     "subtitle": "Italia · 義大利十日隨身手冊",
     "route": "米蘭 → 威尼斯 → 佛羅倫斯 → 羅馬",
     "defaultRate": 36,
-    "updated": "2026-12-19"
+    "updated": "2026-12-28"
   },
   "days": [
     {
@@ -301,6 +301,14 @@
           "hrs": "每天 8:00–21:00",
           "note": "空間小、走道窄，適合快進快出。有微波爐可加熱熟食。",
           "map": "https://maps.google.com/?cid=2629270951546064284"
+        },
+        {
+          "n": "dm 威尼斯（羅馬廣場旁）",
+          "r": "★4.4",
+          "addr": "Fondamenta Santa Chiara 511",
+          "hrs": "一–六 8:30–19:30　日 9:00–19:30",
+          "note": "德國藥妝，買營養品找 <b>integratori</b> 貨架。在本島入口的羅馬廣場旁，<span class='warn'>團體如果從 Tronchetto 搭船就不會經過</span>。剛好在羅馬廣場上下車再去，主要留到 D8 米蘭買。",
+          "map": "https://maps.google.com/?cid=7142228371319565201"
         },
         {
           "n": "Crai SanMarco Supermarket",
@@ -1434,6 +1442,23 @@
           "hrs": "每天 7:00–21:00",
           "note": "<b>超市清單的最佳一站。</b>高鐵抵達就在這裡。本地大型連鎖，價格正常不會被坑。<span class='warn'>入口在地下一層靠地鐵那側，不太好找。</span>",
           "map": "https://maps.google.com/?cid=13559123097589491346"
+        },
+        {
+          "n": "dm 米蘭中央車站",
+          "r": "★3.4",
+          "kind": "pick",
+          "addr": "米蘭中央車站 Piazza Duca d'Aosta 1",
+          "hrs": "每天 8:00–20:00",
+          "note": "<b>買營養品的首選。</b>高鐵停中央車站的話，下車就能買，隔天就回家，不用一路提。營養品找 <b>integratori</b> 貨架，dm 自有品牌叫 Mivolis。<span class='warn'>結帳常要排隊。</span>帶回台灣：錠狀、膠囊每種最多 12 瓶，合計 36 瓶，限自用。",
+          "map": "https://maps.google.com/?cid=1667569332195644326"
+        },
+        {
+          "n": "dm Via Pisani 10",
+          "r": "★4.3",
+          "addr": "Via Vittor Pisani 10",
+          "hrs": "一–六 9:00–19:30　日 10:00–19:30",
+          "note": "車站店的備案，離中央車站約 600 公尺，評價比車站店好。車站店人太多或缺貨時再走過來。",
+          "map": "https://maps.google.com/?cid=6993926600625726143"
         },
         {
           "n": "Rinascente Milano",
