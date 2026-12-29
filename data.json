@@ -5,7 +5,7 @@
     "subtitle": "Italia · 義大利十日隨身手冊",
     "route": "米蘭 → 威尼斯 → 佛羅倫斯 → 羅馬",
     "defaultRate": 36,
-    "updated": "2026-12-28"
+    "updated": "2026-12-29"
   },
   "days": [
     {
@@ -1422,6 +1422,56 @@
               "note": "⭐ <b>米蘭自己的聖誕蛋糕</b>，跟維洛納的 Pandoro 是百年世仇。<b>二月還買得到節後庫存，常有大幅折扣。</b><br><b>哪裡買</b>：手工頂級版在 <b>Marchesi 1824</b>（艾曼紐拱廊 Prada 樓上，行程會經過）；超市版 €5–10，中央車站 Conad 就有。"
             }
           ]
+        },
+        {
+          "h": "dm 營養品",
+          "items": [
+            {
+              "id": "mil-dm-multi",
+              "n": "dm 綜合維他命發泡錠（熱帶水果味，20 錠）",
+              "p": [
+                0.9,
+                0.9
+              ],
+              "note": "架上找 <b>multivitaminico, gusto tropicale</b>。便宜又輕，適合送人。"
+            },
+            {
+              "id": "mil-dm-b12",
+              "n": "dm B12 發泡錠（覆盆莓草莓味）",
+              "p": [
+                0.9,
+                0.9
+              ],
+              "note": "架上找 <b>vitamina B12, lampone e fragola</b>。適合送人。"
+            },
+            {
+              "id": "mil-dm-magb",
+              "n": "dm 鎂＋B 群（30 錠）",
+              "p": [
+                2.5,
+                2.5
+              ],
+              "note": "架上找 <b>magnesio e complesso di vitamine B</b>。自己吃的。"
+            },
+            {
+              "id": "mil-dm-24",
+              "n": "dm 24 種綜合維他命礦物質（100 錠）",
+              "p": [
+                4.3,
+                4.3
+              ],
+              "note": "架上找 <b>24 vitamine, minerali</b>。自己吃的，跟鎂＋B 群選一種就好，成分可能重複。"
+            },
+            {
+              "id": "mil-dm-sambuco",
+              "n": "dm 接骨木莓熱飲粉",
+              "p": [
+                2.5,
+                2.5
+              ],
+              "note": "架上找 <b>caldo al sambuco</b>。冬天泡熱水喝，適合送人。"
+            }
+          ]
         }
       ],
       "stores": [
@@ -1473,6 +1523,10 @@
         {
           "red": true,
           "html": "<b>大額購物在下午完成。</b>今晚飯店候選有一半在 Malpensa 機場附近（DoubleTree、Novotel、Crowne Plaza Malpensa），住那邊的話晚餐後就沒地方逛了。精品和退稅單趁下午在市區辦完。"
+        },
+        {
+          "red": true,
+          "html": "<b>dm 營養品帶回台灣</b><br><b>數量</b>：錠狀、膠囊每種最多 12 件，合計 36 件。發泡錠建議一起算。限自用，<b>不能轉賣</b>。<br><b>先看劑量</b>：背面找 dose giornaliera（每日用量）。維生素 C 不超過 1,000 毫克、B6 不超過 80 毫克、D 不超過 800 IU（20 微克），超過可能不算一般食品。<br><b>先不要買</b>：melatonina（褪黑激素）、glucosamina solfato（硫酸鹽葡萄糖胺）、高劑量 valeriana（纈草）、高劑量維生素 C，在台灣可能算藥品。<br>有在吃藥、懷孕或腎臟不好，鎂和高劑量維他命先問藥師。"
         }
       ],
       "sights": [

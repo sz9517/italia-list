@@ -30,7 +30,7 @@ Sight photos use the key `sg-<dayId>-<sightIndex>-<itemIndex>`.
 
 ## Filenames
 
-Every list item and the `.jpg` to drop in for it. 119 items total.
+Every list item and the `.jpg` to drop in for it. 124 items total.
 
 ### D2 維洛納 — 貝加莫 · 維洛納
 
@@ -115,6 +115,11 @@ Every list item and the `.jpg` to drop in for it. 119 items total.
 | `img/mil-aurora.jpg` | Aurora 鋼筆 |
 | `img/mil-bitossi.jpg` | Bitossi 陶瓷 |
 | `img/mil-panettone.jpg` | Panettone 潘娜朵尼 |
+| `img/mil-dm-multi.jpg` | dm 綜合維他命發泡錠（熱帶水果味，20 錠） |
+| `img/mil-dm-b12.jpg` | dm B12 發泡錠（覆盆莓草莓味） |
+| `img/mil-dm-magb.jpg` | dm 鎂＋B 群（30 錠） |
+| `img/mil-dm-24.jpg` | dm 24 種綜合維他命礦物質（100 錠） |
+| `img/mil-dm-sambuco.jpg` | dm 接骨木莓熱飲粉 |
 
 ### 超市 — 超市採買
 
