@@ -207,7 +207,8 @@ h3 .cnt{font-weight:400;color:var(--ink-soft);letter-spacing:.04em}
 .sos-t{display:flex;align-items:flex-start;gap:12px;background:var(--paper-2);border-left:3px solid var(--red);border-radius:4px;padding:13px 15px;margin:0 0 9px;text-decoration:none;color:inherit}
 .sos-t:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .sos-tw{flex:1;min-width:0}
-.sos-tw .sos-n,.sos-tw .sos-d{display:block}
+.sos-tw .sos-n,.sos-tw .sos-d,.sos-tw .sos-p{display:block}
+.sos-p{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:17px;line-height:1.4;color:var(--red);margin-top:5px;white-space:nowrap;-webkit-user-select:text;user-select:text}
 .sos-n{font-weight:700;font-size:15px;line-height:1.35;color:var(--ink)}
 .sos-d{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.65}
 .sos-d b{color:var(--ink);font-weight:600}
@@ -627,7 +628,7 @@ function render(){
       h+='<h3><span>'+b.h+'</span></h3>';
       b.items.forEach(function(x){
         if(b.kind==="tel"&&x.tel){
-          h+='<a class="sos-t" href="tel:'+x.tel+'"><span class="sos-tw"><span class="sos-n">'+x.n+'</span>'+
+          h+='<a class="sos-t" href="tel:'+x.tel+'"><span class="sos-tw"><span class="sos-n">'+x.n+'</span>'+(x.p?'<span class="sos-p">'+x.p+'</span>':'')+
              '<span class="sos-d">'+x.d+'</span></span><span class="sos-call">撥打</span></a>';
         }else{
           h+='<div class="sos-h"><div class="sos-n">'+x.n+'</div><div class="sos-d">'+x.d+'</div></div>';
