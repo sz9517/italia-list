@@ -52,7 +52,7 @@ It then opens full-screen like an app and works without a connection.
 
 Tap an item to mark it **bought** — it gets a checkmark and a strikethrough. Tap again to undo. The bar at the bottom adds up the total and converts it to TWD as you go.
 
-Prices for list items are estimated from the **midpoint** of the price range, so the total is a rough figure.
+Once an item is ticked, an **實際花 €** (actual spend) box appears under its name. Fill in what you really paid and the totals use that figure. Leave it empty and the total falls back to the **midpoint** of the price range, which is only a rough estimate. Clearing the box goes back to the estimate; unticking an item keeps the amount in case you tick it again.
 
 ### Recording things that aren't on the list
 
@@ -62,7 +62,7 @@ Each day has an "自己加的" (added by me) block at the bottom. Tap **＋ 新�
 - They're filed under that day and counted toward the total
 - Tap the `×` on the right of an entry to delete it
 
-The receipt sheet lists the two kinds separately, each with its own subtotal: list items are labelled as estimated, custom entries as actually paid.
+The receipt sheet lists the two kinds separately, each with its own subtotal: list items are labelled as actually paid or estimated depending on whether an amount was filled in, custom entries as actually paid.
 
 ### Everything else
 
@@ -71,7 +71,7 @@ The receipt sheet lists the two kinds separately, each with its own subtotal: li
 - The other chips filter by day
 - The progress bar shows list completion (items checked ÷ total list items)
 
-Checkmarks, custom entries, and the exchange rate are stored in the browser's localStorage. **Clearing browser data or switching phones loses them.**
+Checkmarks, actual amounts, custom entries, and the exchange rate are stored in the browser's localStorage. **Clearing browser data or switching phones loses them.**
 
 ---
 

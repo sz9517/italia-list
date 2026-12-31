@@ -122,6 +122,15 @@ h3 .cnt{font-weight:400;color:var(--ink-soft);letter-spacing:.04em}
 .note b{color:var(--ink);font-weight:500}
 .warn{color:var(--red)}
 
+/* 實際花費：打勾後才出現 */
+.paid{display:none;align-items:center;gap:7px;margin:8px 0 2px;font-size:13.5px;color:var(--ink)}
+.item.on .paid{display:flex}
+.paid-in{width:112px;font-family:"IBM Plex Mono",monospace;font-size:16px;border:1px solid var(--rule);border-radius:3px;padding:6px 9px;background:var(--paper);color:var(--ink)}
+.paid-in::placeholder{font-size:12.5px;color:var(--ink-soft);opacity:.75}
+.paid-in:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.paid-in[aria-invalid="true"]{border-color:var(--red);outline-color:var(--red)}
+.item.on.has-paid .price{text-decoration:line-through;color:var(--ink-soft)}
+
 /* custom items */
 .cust{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dotted var(--rule)}
 .cust-n{flex:1;min-width:0;font-weight:500;font-size:15px;overflow-wrap:anywhere}
@@ -409,10 +418,11 @@ var mem={};
 function sget(k){try{var v=localStorage.getItem(k);return v===null?mem[k]:v}catch(e){return mem[k]}}
 function sset(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
 
-var DATA=null,all=[],state={},custom=[],rate=36,filter="all";
+var DATA=null,all=[],state={},custom=[],paid={},rate=36,filter="all";
 
 try{state=JSON.parse(sget("it-state")||"{}")}catch(e){state={}}
 try{custom=JSON.parse(sget("it-custom")||"[]")}catch(e){custom=[]}
+try{paid=JSON.parse(sget("it-paid")||"{}")||{}}catch(e){paid={}}
 rate=parseFloat(sget("it-rate"))||36;
 
 /* 舊版有三段狀態，只保留「已買」 */
@@ -444,6 +454,9 @@ function cityOf(d){return d.color||CITY[d.id]||"#14463A"}
 function pstr(p){if(!p)return"—";return p[0]===p[1]?"€"+p[0]:"€"+p[0]+"–"+p[1]}
 function pmid(p){return p?(p[0]+p[1])/2:0}
 function on(k){return state[k]===true}
+/* 實際花費：有填就用填的，沒填就用價格範圍的中間值 */
+function hasPaid(k){return typeof paid[k]==="number"&&paid[k]>=0}
+function cost(i){return hasPaid(i.k)?paid[i.k]:pmid(i.p)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function eur(n){return Math.round(n*100)/100}
 function fmt(n){var r=Math.round(n*100)/100;return r%1===0?String(r):r.toFixed(2)}
@@ -511,9 +524,11 @@ function render(){
         if(seen[k])console.error("id 重複：",k);
         seen[k]=1;
         all.push({k:k,n:it.n,p:it.p,day:d.id,dayName:d.title});
-        h+='<div class="item'+(on(k)?" on":"")+'" id="'+k+'"><div class="row" role="checkbox" aria-checked="'+(on(k)?"true":"false")+'" tabindex="0" data-k="'+k+'">'+
+        h+='<div class="item'+(on(k)?" on":"")+(hasPaid(k)?" has-paid":"")+'" id="'+k+'"><div class="row" role="checkbox" aria-checked="'+(on(k)?"true":"false")+'" tabindex="0" data-k="'+k+'">'+
           '<span class="box" aria-hidden="true"></span><div class="body">'+
           '<span class="name">'+it.n+'</span>'+(it.must?'<span class="must-tag">必買</span>':'')+
+          '<div class="paid"><label for="paid-'+k+'">實際花 €</label>'+
+            '<input class="paid-in" id="paid-'+k+'" data-paid="'+k+'" type="text" inputmode="decimal" autocomplete="off" maxlength="9" placeholder="沒填算 '+fmt(pmid(it.p))+'" value="'+(hasPaid(k)?fmt(paid[k]):"")+'"></div>'+
           '<p class="note">'+it.note+'</p>'+
           (it.map?'<a class="map" href="'+it.map+'" target="_blank" rel="noopener">↗ 地圖</a>':'')+
           '</div><div class="right">'+
@@ -933,7 +948,17 @@ function bind(){
     }
     var bx=t.closest(".box");if(bx){var r=bx.closest(".row");if(r)toggle(r.dataset.k)}
   });
+  main.addEventListener("input",function(e){
+    var pi=e.target.closest(".paid-in");if(pi)setPaid(pi.dataset.paid,pi);
+  });
+  main.addEventListener("focusout",function(e){
+    var pi=e.target.closest(".paid-in");if(!pi)return;
+    pi.value=hasPaid(pi.dataset.paid)?fmt(paid[pi.dataset.paid]):"";
+    pi.removeAttribute("aria-invalid");
+  });
   main.addEventListener("keydown",function(e){
+    var pin=e.target.closest(".paid-in");
+    if(pin){if(e.key==="Enter"){e.preventDefault();pin.blur()}return}
     if(e.key==="Enter"){
       var inp=e.target.closest("[data-n],[data-p]");
       if(inp){e.preventDefault();addCustom(inp.dataset.n||inp.dataset.p);return}
@@ -968,6 +993,17 @@ function chipFade(){
   box.addEventListener("scroll",upd,{passive:true});
   window.addEventListener("resize",upd);
 }
+/* 填實際花費：清空就回到估價；打錯（不是數字，或小數超過兩位）先標紅，不改已存的金額 */
+function setPaid(k,inp){
+  var s=inp.value.trim().replace(/[,，。]/g,".");
+  if(s===""){delete paid[k]}
+  else if(/^(\d+\.?\d{0,2}|\.\d{1,2})$/.test(s)){paid[k]=eur(parseFloat(s))}
+  else{inp.setAttribute("aria-invalid","true");return}
+  inp.removeAttribute("aria-invalid");
+  sset("it-paid",JSON.stringify(paid));
+  document.getElementById(k).classList.toggle("has-paid",hasPaid(k));
+  paint();
+}
 function toggle(k){
   if(on(k))delete state[k];else state[k]=true;
   sset("it-state",JSON.stringify(state));
@@ -997,10 +1033,10 @@ function applyFilter(){
 
 /* ---------- totals ---------- */
 function paint(){
-  var n=0,sum=0,lines="";
+  var n=0,np=0,sum=0,lines="";
   all.forEach(function(i){
-    if(on(i.k)){n++;sum+=pmid(i.p);
-      lines+='<div class="leader"><span class="l-n">'+i.n+'</span><span class="dots"></span><span class="l-p">'+pstr(i.p)+'</span></div>'}
+    if(on(i.k)){n++;sum+=cost(i);if(hasPaid(i.k))np++;
+      lines+='<div class="leader"><span class="l-n">'+i.n+(hasPaid(i.k)?'<span class="l-d">實付</span>':'')+'</span><span class="dots"></span><span class="l-p">'+(hasPaid(i.k)?"€"+fmt(paid[i.k]):pstr(i.p))+'</span></div>'}
   });
   var cn=custom.length,cs=0,clines="";
   custom.forEach(function(c){
@@ -1016,7 +1052,7 @@ function paint(){
   document.getElementById("fill").style.width=(all.length?n/all.length*100:0)+"%";
 
   var out="";
-  if(n)out+='<p class="grp-h">清單項目 · '+n+' 項</p>'+lines+'<div class="subt"><span>小計（估算）</span><span>€'+fmt(sum)+'</span></div>';
+  if(n)out+='<p class="grp-h">清單項目 · '+n+' 項</p>'+lines+'<div class="subt"><span>小計（'+(!np?'估算':np===n?'實付':'實付 '+np+' 項＋估算 '+(n-np)+' 項')+'）</span><span>€'+fmt(sum)+'</span></div>';
   if(cn)out+='<p class="grp-h">自己加的 · '+cn+' 項</p>'+clines+'<div class="subt"><span>小計（實付）</span><span>€'+fmt(cs)+'</span></div>';
   if(out)out+='<div class="total"><span>合計</span><span>€'+fmt(tot)+' · NT$'+Math.round(tot*rate).toLocaleString()+'</span></div>';
   else out='<p class="empty">還沒有任何紀錄。<br>買到清單上的東西就打勾，<br>清單外的用「＋ 新增」加進來。</p>';
@@ -1056,10 +1092,11 @@ if(!window.showDirectoryPicker){
   getDir().then(function(h){updateFolderUI(h?h.name:null)}).catch(function(){});
 }
 document.getElementById("reset").addEventListener("click",function(){
-  if(confirm("清除所有打勾和自己加的項目？")){
-    state={};custom=[];sset("it-state","{}");saveCustom();
+  if(confirm("清除所有打勾、實際花費和自己加的項目？")){
+    state={};custom=[];paid={};sset("it-state","{}");sset("it-paid","{}");saveCustom();
     document.querySelectorAll(".item").forEach(function(i){
-      i.classList.remove("on");i.querySelector(".row").setAttribute("aria-checked","false");
+      i.classList.remove("on","has-paid");i.querySelector(".row").setAttribute("aria-checked","false");
+      var pi=i.querySelector(".paid-in");if(pi)pi.value="";
     });
     DATA.days.forEach(function(d){paintCustom(d.id)});
     paint();applyFilter();
