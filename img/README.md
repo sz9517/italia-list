@@ -30,7 +30,7 @@ Sight photos use the key `sg-<dayId>-<sightIndex>-<itemIndex>`.
 
 ## Filenames
 
-Every list item and the `.jpg` to drop in for it. 146 items total.
+Every list item and the `.jpg` to drop in for it. 124 items total.
 
 ### D2 維洛納 — 貝加莫 · 維洛納
 
@@ -49,7 +49,6 @@ Every list item and the `.jpg` to drop in for it. 146 items total.
 | 檔名 | 項目 |
 |---|---|
 | `img/ven-florian-goods.jpg` | 花神咖啡館自家商品 |
-| `img/ven-murano.jpg` | 穆拉諾玻璃小飾品 |
 | `img/ven-paper.jpg` | 大理石紋手工紙製品 |
 | `img/ven-bussolai.jpg` | Bussolai 環形奶油餅 |
 | `img/ven-baicoli.jpg` | Baicoli 威尼斯薄餅 |
@@ -74,15 +73,10 @@ Every list item and the `.jpg` to drop in for it. 146 items total.
 | `img/flo-smn-rosewater.jpg` | SMN 玫瑰水化妝水 |
 | `img/flo-venchi.jpg` | Venchi 巧克力 |
 | `img/flo-magnets.jpg` | 十元店磁鐵 |
-| `img/flo-ferragamo.jpg` | Ferragamo |
 | `img/flo-leather-notebook.jpg` | 皮革筆記本 / 書衣 |
-| `img/flo-fabriano.jpg` | Fabriano 紙品 |
-| `img/flo-textile.jpg` | 義大利製桌布 / 圍裙 |
 | `img/flo-deruta.jpg` | Deruta 手繪陶瓷 |
 | `img/flo-nesti-dante.jpg` | Nesti Dante 手工皂 |
 | `img/flo-erbario.jpg` | Erbario Toscano |
-| `img/flo-pineider.jpg` | Pineider 文具紙品 |
-| `img/flo-carpisa.jpg` | Carpisa 包袋 |
 | `img/flo-gelato.jpg` | Gelato |
 | `img/flo-mercato.jpg` | 中央市場二樓美食街 |
 | `img/flo-cornetto.jpg` | Cornetto 可頌（現場吃） |
@@ -118,7 +112,6 @@ Every list item and the `.jpg` to drop in for it. 146 items total.
 | `img/rom-granita-caffe.jpg` | Granita di caffè con panna 咖啡冰沙 |
 | `img/rom-carciofo-giudia.jpg` | Carciofo alla giudia 猶太式炸朝鮮薊 |
 | `img/rom-rosario.jpg` | Rosario 玫瑰念珠 |
-| `img/rom-tazzina.jpg` | Tazzina 濃縮咖啡小杯 |
 
 ### D8 米蘭 — 米蘭
 
@@ -129,13 +122,9 @@ Every list item and the `.jpg` to drop in for it. 146 items total.
 | `img/mil-bottegaverde.jpg` | Bottega Verde 天然保養 |
 | `img/mil-alessi.jpg` | Alessi 設計小物 |
 | `img/mil-moleskine.jpg` | Moleskine 筆記本 |
-| `img/mil-superga.jpg` | Superga 帆布鞋 |
-| `img/mil-furla.jpg` | Furla 包 |
 | `img/mil-falconeri.jpg` | Falconeri 喀什米爾針織 |
 | `img/mil-ovs.jpg` | OVS 平價服飾 |
 | `img/mil-savetheduck.jpg` | Save The Duck 羽絨外套 |
-| `img/mil-aurora.jpg` | Aurora 鋼筆 |
-| `img/mil-bitossi.jpg` | Bitossi 陶瓷 |
 | `img/mil-panettone.jpg` | Panettone 潘娜朵尼 |
 | `img/mil-legami.jpg` | Legami 動物造型可擦筆 |
 | `img/mil-panzerotto.jpg` | Panzerotto 炸披薩餃 |
@@ -194,26 +183,15 @@ Every list item and the `.jpg` to drop in for it. 146 items total.
 | `img/sm-lamolisana.jpg` | La Molisana 義大利麵 |
 | `img/sm-gragnano.jpg` | Gragnano 產區麵 |
 | `img/sm-farchioni.jpg` | Farchioni 橄欖油 |
-| `img/sm-sundried-tomato.jpg` | 油漬番茄乾 |
 | `img/sm-chili-oil.jpg` | 辣油 Olio piccante |
-| `img/sm-zafferano.jpg` | 番紅花 Zafferano |
 | `img/sm-chestnut-honey.jpg` | 栗子蜜 Miele di castagno |
 | `img/sm-cedrata.jpg` | Cedrata Tassoni 香櫞汽水 |
 | `img/sm-orzo.jpg` | Caffè d'orzo 大麥咖啡 |
-| `img/sm-crodino.jpg` | Crodino 無酒精開胃酒 |
-| `img/sm-sanbitter.jpg` | Sanbittèr 無酒精餐前飲 |
 | `img/sm-estathe.jpg` | Estathé 檸檬紅茶 |
 | `img/sm-chinotto.jpg` | Chinotto 苦橙汽水 |
-| `img/sm-asti.jpg` | Martini Asti 氣泡白酒 |
 | `img/sm-limoncello.jpg` | Limoncello 檸檬酒 |
-| `img/sm-grappa.jpg` | Grappa 渣釀白蘭地 |
-| `img/sm-prosecco.jpg` | Prosecco 氣泡酒 |
-| `img/sm-amaro-averna.jpg` | Amaro Averna 苦酒 |
 | `img/sm-marvis.jpg` | Marvis 牙膏 |
 | `img/sm-erbolario.jpg` | L'Erbolario 蕾莉歐 |
-| `img/sm-bialetti.jpg` | Bialetti 摩卡壺 |
 | `img/sm-collistar.jpg` | Collistar 保養 / 防曬 |
-| `img/sm-borotalco.jpg` | Borotalco 體香 / 爽身 |
 | `img/sm-biorepair.jpg` | Biorepair 貝利達牙膏 |
-| `img/sm-acca-kappa.jpg` | Acca Kappa 白麝香 |
 | `img/sm-capitano.jpg` | Pasta del Capitano 船長牙膏 |
