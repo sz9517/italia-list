@@ -30,7 +30,7 @@ Sight photos use the key `sg-<dayId>-<sightIndex>-<itemIndex>`.
 
 ## Filenames
 
-Every list item and the `.jpg` to drop in for it. 124 items total.
+Every list item and the `.jpg` to drop in for it. 146 items total.
 
 ### D2 維洛納 — 貝加莫 · 維洛納
 
@@ -41,6 +41,8 @@ Every list item and the `.jpg` to drop in for it. 124 items total.
 | `img/ver-pandoro.jpg` | 維洛納 Pandoro |
 | `img/ber-sbrisolona.jpg` | Sbrisolona 碎屑蛋糕 |
 | `img/ver-nadalin.jpg` | Nadalin 維洛納蛋糕 |
+| `img/ver-baci-giulietta.jpg` | Baci di Giulietta 茱麗葉之吻 |
+| `img/ber-stracciatella.jpg` | Stracciatella 巧克力碎片冰淇淋 |
 
 ### D3 威尼斯 — 威尼斯本島
 
@@ -53,6 +55,15 @@ Every list item and the `.jpg` to drop in for it. 124 items total.
 | `img/ven-baicoli.jpg` | Baicoli 威尼斯薄餅 |
 | `img/ven-cicchetti.jpg` | Cicchetti + Spritz |
 | `img/ven-frittelle.jpg` | Frittelle 嘉年華炸甜點 |
+| `img/ven-mozzarella-carrozza.jpg` | Mozzarella in carrozza 炸起司三明治 |
+| `img/ven-tramezzino.jpg` | Tramezzino 三角軟三明治 |
+| `img/ven-castagnole.jpg` | Castagnole 嘉年華小炸球 |
+
+### D4 比薩 — 比薩 · 前往佛羅倫斯
+
+| 檔名 | 項目 |
+|---|---|
+| `img/pis-cecina.jpg` | Cecina 鷹嘴豆薄餅 |
 
 ### D5 佛羅倫斯 — 佛羅倫斯
 
@@ -75,6 +86,10 @@ Every list item and the `.jpg` to drop in for it. 124 items total.
 | `img/flo-gelato.jpg` | Gelato |
 | `img/flo-mercato.jpg` | 中央市場二樓美食街 |
 | `img/flo-cornetto.jpg` | Cornetto 可頌（現場吃） |
+| `img/flo-schiacciata-fiorentina.jpg` | Schiacciata alla fiorentina 嘉年華橙香蛋糕 |
+| `img/flo-coccoli.jpg` | Coccoli 炸麵糰球 |
+| `img/flo-budino-riso.jpg` | Budino di riso 米布丁塔 |
+| `img/flo-cioccolata-calda.jpg` | Cioccolata calda 濃熱巧克力 |
 
 ### D6 托斯卡尼 — 托斯卡尼
 
@@ -86,6 +101,8 @@ Every list item and the `.jpg` to drop in for it. 124 items total.
 | `img/tos-cantucci.jpg` | Cantucci 杏仁脆餅 |
 | `img/tos-panforte.jpg` | Panforte 錫耶納香料蛋糕 |
 | `img/tos-ricciarelli.jpg` | Ricciarelli 錫耶納杏仁餅 |
+| `img/tos-cavallucci.jpg` | Cavallucci 茴香核桃餅 |
+| `img/tos-pici.jpg` | Pici 手搓粗麵（乾麵） |
 
 ### D7 羅馬 — 羅馬 · 梵蒂岡
 
@@ -97,6 +114,11 @@ Every list item and the `.jpg` to drop in for it. 124 items total.
 | `img/rom-tazzadoro-choc.jpg` | 金杯咖啡巧克力球 |
 | `img/rom-vatican-stamps.jpg` | 梵蒂岡郵票 + 明信片 |
 | `img/rom-sfogliatella.jpg` | Sfogliatella 貝殼酥（現場吃） |
+| `img/rom-pizza-taglio.jpg` | Pizza al taglio 切塊披薩 |
+| `img/rom-granita-caffe.jpg` | Granita di caffè con panna 咖啡冰沙 |
+| `img/rom-carciofo-giudia.jpg` | Carciofo alla giudia 猶太式炸朝鮮薊 |
+| `img/rom-rosario.jpg` | Rosario 玫瑰念珠 |
+| `img/rom-tazzina.jpg` | Tazzina 濃縮咖啡小杯 |
 
 ### D8 米蘭 — 米蘭
 
@@ -115,6 +137,10 @@ Every list item and the `.jpg` to drop in for it. 124 items total.
 | `img/mil-aurora.jpg` | Aurora 鋼筆 |
 | `img/mil-bitossi.jpg` | Bitossi 陶瓷 |
 | `img/mil-panettone.jpg` | Panettone 潘娜朵尼 |
+| `img/mil-legami.jpg` | Legami 動物造型可擦筆 |
+| `img/mil-panzerotto.jpg` | Panzerotto 炸披薩餃 |
+| `img/mil-cannoncini.jpg` | Cannoncini 奶油酥捲 |
+| `img/mil-marocchino.jpg` | Marocchino 可可奶泡小咖啡 |
 | `img/mil-dm-multi.jpg` | dm 綜合維他命發泡錠（熱帶水果味，20 錠） |
 | `img/mil-dm-b12.jpg` | dm B12 發泡錠（覆盆莓草莓味） |
 | `img/mil-dm-magb.jpg` | dm 鎂＋B 群（30 錠） |
@@ -158,6 +184,7 @@ Every list item and the `.jpg` to drop in for it. 124 items total.
 | `img/sm-brutti-buoni.jpg` | Brutti ma Buoni 醜但好吃餅 |
 | `img/sm-taralli.jpg` | Taralli 環形鹹餅 |
 | `img/sm-amarelli.jpg` | Amarelli 甘草糖 |
+| `img/sm-galatine.jpg` | Galatine 牛奶糖片 |
 | `img/sm-rummo.jpg` | Rummo 義大利麵 |
 | `img/sm-barilla.jpg` | Barilla 義大利麵 |
 | `img/sm-dececco.jpg` | De Cecco 義大利麵 |

@@ -62,6 +62,30 @@
                 18
               ],
               "note": "<b>Pandoro 的祖先</b>，同樣星形但更扁、更硬、奶油較少，只有維洛納做。<br><b>哪裡買</b>：維洛納舊城糕餅店，<b>Pasticceria Flego</b> 有賣（見下方店家）。"
+            },
+            {
+              "id": "ver-baci-giulietta",
+              "n": "Baci di Giulietta 茱麗葉之吻",
+              "p": [
+                6,
+                12
+              ],
+              "note": "杏仁榛果小餅夾巧克力，<b>維洛納的代表餅乾</b>，耐放，適合送人。<br><b>哪裡買</b>：<b>Pasticceria Flego</b>（見下方店家），離茱麗葉之家很近。"
+            }
+          ]
+        },
+        {
+          "h": "要吃",
+          "items": [
+            {
+              "id": "ber-stracciatella",
+              "n": "Stracciatella 巧克力碎片冰淇淋",
+              "p": [
+                3,
+                5
+              ],
+              "note": "<b>這個口味就是在貝加莫發明的</b>：1961 年由上城的 <b>La Marianna</b> 做出來，牛奶冰淇淋裡拌碎巧克力。<br><span class='warn'>停留時間短，有走到 Colle Aperto 廣場附近再去。</span>",
+              "map": "https://www.google.com/maps/search/?api=1&query=La+Marianna+Bergamo+Largo+Colle+Aperto"
             }
           ]
         }
@@ -270,6 +294,34 @@
                 3
               ],
               "note": "<b>二月限定。</b>嘉年華期間才有的傳統點心，油炸小球包奶油醬或葡萄乾。糕餅店（pasticceria）現做的最好吃，錯過這季就沒了。"
+            },
+            {
+              "id": "ven-mozzarella-carrozza",
+              "n": "Mozzarella in carrozza 炸起司三明治",
+              "p": [
+                3,
+                6
+              ],
+              "note": "吐司夾莫札瑞拉起司裹粉油炸，會牽絲，有夾火腿或鯷魚的。<b>當天晚餐自理，可以當一餐。</b><br><b>哪裡吃</b>：里阿爾托橋附近的 <b>Rosticceria Gislon</b>，開到晚上 9:30。",
+              "map": "https://www.google.com/maps/search/?api=1&query=Rosticceria+Gislon+Venezia"
+            },
+            {
+              "id": "ven-tramezzino",
+              "n": "Tramezzino 三角軟三明治",
+              "p": [
+                2,
+                4
+              ],
+              "note": "去邊的軟白吐司，中間的料塞得鼓鼓的，常見鮪魚、火腿配蘑菇。<b>酒吧櫃檯都有，指了就能點。</b>"
+            },
+            {
+              "id": "ven-castagnole",
+              "n": "Castagnole 嘉年華小炸球",
+              "p": [
+                3,
+                6
+              ],
+              "note": "<b>嘉年華期間才有。</b>比 Frittelle 小顆、口感較紮實，裹糖吃，常秤重賣。糕餅店找。"
             }
           ]
         }
@@ -416,7 +468,23 @@
       "tag": "Day 4 · 1/31（日）",
       "title": "比薩 · 前往佛羅倫斯",
       "sub": "拉車 322km，比薩只有下車參觀。傍晚入住佛羅倫斯老城區。",
-      "groups": [],
+      "groups": [
+        {
+          "h": "要吃",
+          "items": [
+            {
+              "id": "pis-cecina",
+              "n": "Cecina 鷹嘴豆薄餅",
+              "p": [
+                2,
+                4
+              ],
+              "note": "鷹嘴豆粉加橄欖油烤成的薄餅，<b>比薩的街頭小吃</b>，撒黑胡椒趁熱吃，也可以夾在麵包裡。<br><span class='warn'>D4 是週日，名店 Il Montino 和 Da Nando 都公休。</span>斜塔走 300 公尺的 <b>Al Bagno di Nerone</b> 也有賣，去之前先看地圖上週日有沒有開。",
+              "map": "https://www.google.com/maps/search/?api=1&query=Al+Bagno+di+Nerone+Pisa"
+            }
+          ]
+        }
+      ],
       "stores": [],
       "sights": [
         {
@@ -672,6 +740,45 @@
                 2
               ],
               "note": "義大利早餐標配，<b>比法式可頌甜、帶橙香</b>，內餡有果醬、卡士達、開心果等。配 cappuccino 站著吃就是最道地的早餐。<br><b>哪裡買</b>：任何 bar 或 pasticceria，早上去最新鮮。你住老城區，走出門就有。"
+            },
+            {
+              "id": "flo-schiacciata-fiorentina",
+              "n": "Schiacciata alla fiorentina 嘉年華橙香蛋糕",
+              "p": [
+                4,
+                7
+              ],
+              "note": "<b>嘉年華期間才有。</b>鬆軟的橙香蛋糕，撒糖粉，上面有佛羅倫斯的鳶尾花圖案，也有夾奶油餡的。<span class='warn'>跟夾火腿的 schiacciata 麵包是不同東西。</span><br><b>哪裡吃</b>：共和廣場的 <b>Caffè Gilli</b>，每天開，外帶比坐下便宜。",
+              "map": "https://www.google.com/maps/search/?api=1&query=Caff%C3%A8+Gilli+Firenze"
+            },
+            {
+              "id": "flo-coccoli",
+              "n": "Coccoli 炸麵糰球",
+              "p": [
+                7,
+                14
+              ],
+              "note": "剛炸好的小麵糰球，剝開夾生火腿和軟起司 stracchino。現在多半是<b>餐廳的前菜</b>，路邊攤很少了。當天午餐自理，可以點這道。<br><span class='warn'>火腿不能帶回台灣，當場吃完。</span>"
+            },
+            {
+              "id": "flo-budino-riso",
+              "n": "Budino di riso 米布丁塔",
+              "p": [
+                2,
+                4
+              ],
+              "note": "塔皮裡面是米布丁，佛羅倫斯人的早餐甜點，配咖啡吃。<b>Caffè Gilli</b> 也有賣，可以跟嘉年華蛋糕一起買。",
+              "map": "https://www.google.com/maps/search/?api=1&query=Caff%C3%A8+Gilli+Firenze"
+            },
+            {
+              "id": "flo-cioccolata-calda",
+              "n": "Cioccolata calda 濃熱巧克力",
+              "p": [
+                4,
+                7
+              ],
+              "note": "濃到像在喝融化的巧克力，可以加鮮奶油 con panna。領主廣場的 <b>Rivoire</b> 是 1872 年的老店，站吧台喝大約是坐下的一半價錢。<br><span class='warn'>D5 是週一，Rivoire 有沒有開說法不一</span>，沒開就去 Gilli 喝。",
+              "map": "https://www.google.com/maps/search/?api=1&query=Caff%C3%A8+Rivoire+Firenze"
             }
           ]
         }
@@ -994,6 +1101,24 @@
                 12
               ],
               "note": "軟質杏仁餅，外層撒糖粉。跟 Cantucci 的硬脆口感完全不同，可以兩種都買。"
+            },
+            {
+              "id": "tos-cavallucci",
+              "n": "Cavallucci 茴香核桃餅",
+              "p": [
+                4,
+                8
+              ],
+              "note": "錫耶納傳統點心，加了核桃、茴香和蜂蜜，紮實有嚼勁，<b>耐放好帶</b>。"
+            },
+            {
+              "id": "tos-pici",
+              "n": "Pici 手搓粗麵（乾麵）",
+              "p": [
+                3,
+                5
+              ],
+              "note": "托斯卡尼特有的粗圓麵，比烏龍麵細一點，很有嚼勁，配大蒜番茄醬或起司黑胡椒都好吃。<b>買乾燥包裝的</b>才好帶。"
             }
           ]
         }
@@ -1142,6 +1267,59 @@
                 4
               ],
               "note": "拿坡里名點，<b>層層酥皮包瑞可塔內餡</b>，咬下去會掉滿地碎屑。分 riccia（酥皮版）和 frolla（塔皮版），第一次吃選 riccia。<br><b>哪裡買</b>：羅馬的 pasticceria 普遍有賣，<b>Regoli</b>（生乳包那家）也有。"
+            },
+            {
+              "id": "rom-pizza-taglio",
+              "n": "Pizza al taglio 切塊披薩",
+              "p": [
+                3,
+                6
+              ],
+              "note": "長方形烤盤的披薩，<b>剪一塊秤重賣</b>，用手比要多大就好，站著吃最方便。"
+            },
+            {
+              "id": "rom-granita-caffe",
+              "n": "Granita di caffè con panna 咖啡冰沙",
+              "p": [
+                4,
+                6
+              ],
+              "note": "<b>金杯咖啡的招牌</b>：咖啡冰沙上下都有鮮奶油，團體會來這裡喝咖啡，順便就能點。<br><span class='warn'>這是夏天的熱門品項</span>，冬天沒有的話就點熱巧克力。",
+              "map": "https://www.google.com/maps/search/?api=1&query=Tazza+d%27Oro+Roma"
+            },
+            {
+              "id": "rom-carciofo-giudia",
+              "n": "Carciofo alla giudia 猶太式炸朝鮮薊",
+              "p": [
+                7,
+                12
+              ],
+              "note": "整顆朝鮮薊炸到像開花，外層脆、中間軟。<b>產季是 2 到 4 月，剛好碰上。</b><br><b>哪裡吃</b>：猶太區 Ghetto 的餐廳最有名，團餐餐廳的菜單上有也可以加點。",
+              "map": "https://www.google.com/maps/search/?api=1&query=Ghetto+ebraico+Roma"
+            }
+          ]
+        },
+        {
+          "h": "要買",
+          "items": [
+            {
+              "id": "rom-rosario",
+              "n": "Rosario 玫瑰念珠",
+              "p": [
+                5,
+                20
+              ],
+              "note": "梵蒂岡的代表紀念品，聖彼得廣場周邊的店都有，<b>適合送有信仰的家人朋友</b>。"
+            },
+            {
+              "id": "rom-tazzina",
+              "n": "Tazzina 濃縮咖啡小杯",
+              "p": [
+                5,
+                15
+              ],
+              "note": "喝 espresso 用的厚小杯，可以在<b>金杯咖啡</b>看看有沒有印店名的。<span class='warn'>易碎，用衣服包好。</span>",
+              "map": "https://www.google.com/maps/search/?api=1&query=Tazza+d%27Oro+Roma"
             }
           ]
         }
@@ -1485,6 +1663,49 @@
                 40
               ],
               "note": "⭐ <b>米蘭自己的聖誕蛋糕</b>，跟維洛納的 Pandoro 是百年世仇。<b>二月還買得到節後庫存，常有大幅折扣。</b><br><b>哪裡買</b>：手工頂級版在 <b>Marchesi 1824</b>（艾曼紐拱廊 Prada 樓上，行程會經過）；超市版 €5–10，中央車站 Conad 就有。"
+            },
+            {
+              "id": "mil-legami",
+              "n": "Legami 動物造型可擦筆",
+              "p": [
+                2,
+                3
+              ],
+              "note": "義大利超紅的文具品牌，筆蓋是小動物的頭，寫錯可以擦掉。<b>便宜又輕，送同事剛好。</b><br><b>哪裡買</b>：San Babila 廣場 2026 年 11 月剛開了全球最大的店，離大教堂很近。<span class='warn'>可擦墨水遇熱會消失，不要拿來簽文件。</span>",
+              "map": "https://www.google.com/maps/search/?api=1&query=Legami+San+Babila+Milano"
+            }
+          ]
+        },
+        {
+          "h": "要吃",
+          "items": [
+            {
+              "id": "mil-panzerotto",
+              "n": "Panzerotto 炸披薩餃",
+              "p": [
+                3,
+                4
+              ],
+              "note": "半圓形的炸麵餃，最經典是番茄配莫札瑞拉起司。<b>D8 午餐自理，當午餐剛好。</b><br><b>哪裡吃</b>：大教堂旁的 <b>Luini</b>，週四開到晚上 8 點，常要排隊但很快。<span class='warn'>內餡很燙，小心咬。</span>",
+              "map": "https://www.google.com/maps/search/?api=1&query=Luini+Panzerotti+Milano"
+            },
+            {
+              "id": "mil-cannoncini",
+              "n": "Cannoncini 奶油酥捲",
+              "p": [
+                2,
+                3
+              ],
+              "note": "一口大小的酥皮捲，裡面擠滿卡士達醬。米蘭的糕餅店都有，<b>現擠的最脆</b>。"
+            },
+            {
+              "id": "mil-marocchino",
+              "n": "Marocchino 可可奶泡小咖啡",
+              "p": [
+                2,
+                3
+              ],
+              "note": "濃縮咖啡加可可粉和奶泡，裝在小玻璃杯裡。<b>比 Espresso 好入口</b>，站吧台喝就好。"
             }
           ]
         },
@@ -1939,6 +2160,15 @@
                 8
               ],
               "note": "1731 年的卡拉布里亞老牌，<b>純甘草無糖</b>，鐵盒造型本身就是收藏品。<span class='warn'>味道很衝，愛恨分明</span>，可以先買小盒試。藥局和超市都有。"
+            },
+            {
+              "id": "sm-galatine",
+              "n": "Galatine 牛奶糖片",
+              "p": [
+                2,
+                3
+              ],
+              "note": "義大利人小時候吃的牛奶糖片，奶味重，<b>便宜又輕，適合送小朋友</b>。"
             }
           ]
         },

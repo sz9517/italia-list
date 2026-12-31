@@ -121,6 +121,7 @@ Prefix convention:
 | Prefix | City |
 |---|---|
 | `ven-` | Venice |
+| `pis-` | Pisa |
 | `flo-` | Florence |
 | `tos-` | Tuscany |
 | `rom-` | Rome |
